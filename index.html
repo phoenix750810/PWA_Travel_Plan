@@ -6,7 +6,7 @@
     <title>旅途手札 Travel Planner</title>
     
     <link rel="manifest" href="manifest.json">
-    <link rel="apple-touch-icon" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png?v=2">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#2F4538">
@@ -38,7 +38,6 @@
             box-shadow: 0 4px 16px rgba(47, 69, 56, 0.04);
         }
 
-        /* 文青手札風分頁導覽按鈕 */
         .tab-card {
             display: flex;
             flex-direction: column;
@@ -126,7 +125,6 @@
                     {{ gasUrl ? '雲端已連線' : '設定試算表' }}
                 </button>
             </div>
-            <!-- 柔和暖陶土光暈 -->
             <div class="absolute -right-10 -bottom-14 w-44 h-44 rounded-full bg-[#C87D55]/25 blur-2xl"></div>
             <div class="absolute right-10 top-6 w-2.5 h-2.5 rounded-full bg-[#C87D55]/80"></div>
         </div>
@@ -171,7 +169,7 @@
                     <i data-lucide="compass" class="w-7 h-7"></i>
                 </div>
                 <p class="font-serif-title font-bold text-[#5F584D]">尚未寫下旅程計畫</p>
-                <p class="text-xs text-[#8C8477] mt-1">點擊下方按鈕建立新旅程，或從試算表同步</p>
+                <p class="text-xs text-[#8C8477] mt-1">點擊下方按鈕建立新旅程，或匯入舊版 JSON 備份</p>
             </div>
         </div>
 
@@ -179,9 +177,9 @@
             <button @click="openNewTripModal" class="flex-1 py-3.5 bg-[#2F4538] hover:bg-[#23352B] text-[#F7F4EE] font-bold rounded-2xl shadow-lg shadow-[#2F4538]/20 flex items-center justify-center gap-2 text-base active:scale-95 transition">
                 <i data-lucide="plus" class="w-5 h-5"></i> 建立新行程
             </button>
-            <label class="w-14 bg-[#FFFDF9] border border-[#E6E0D4] text-[#5F584D] rounded-2xl shadow-sm flex items-center justify-center cursor-pointer hover:bg-[#F5F2EB]" title="匯入 JSON 備份">
+            <label class="w-14 bg-[#FFFDF9] border border-[#E6E0D4] text-[#5F584D] rounded-2xl shadow-sm flex items-center justify-center cursor-pointer hover:bg-[#F5F2EB]" title="匯入舊版 JSON 行程檔">
                 <i data-lucide="upload" class="w-5 h-5"></i>
-                <input type="file" accept=".json" class="hidden" @change="importJsonTrip">
+                <input type="file" accept=".json" class="hidden" :disabled="isImporting" @change="importJsonTrip">
             </label>
         </div>
     </div>
@@ -382,7 +380,6 @@
                 <div class="space-y-3">
                     <div v-for="item in dailyItinerary" :key="item.id" class="relative" :style="{ zIndex: activeMenuId === item.id ? 40 : 1 }">
                         
-                        <!-- 交通接駁條 -->
                         <div v-if="item.showTransport || item.transport" class="flex items-center gap-2 pl-4 pb-2 text-xs text-[#7D766B]">
                             <div class="w-0.5 h-5 border-l-2 border-dashed border-[#D6CEBF]"></div>
                             <div class="flex-1 flex items-center gap-1.5 bg-[#EAE4D7]/70 px-3 py-1 rounded-full">
@@ -392,7 +389,6 @@
                             </div>
                         </div>
 
-                        <!-- 主行程卡片 -->
                         <div class="app-card p-4 border-l-4" :style="{ borderLeftColor: getItineraryCatColor(item.category) }">
                             <div class="flex items-start justify-between gap-2">
                                 <div class="flex items-center gap-2 flex-wrap">
@@ -444,7 +440,7 @@
                             </div>
 
                             <div v-if="item.showImages || (item.images && item.images.length > 0)" class="mt-2.5 bg-[#F8F5EF] p-2 rounded-xl relative">
-                                <button @click="item.showImages=false; item.images=[]; triggerAutoSave()" class="absolute right-1.5 top-1.5 text-[#C4BCB0] hover:text-[#B85C4F]"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+                                <button @click="clearItineraryImages(item)" class="absolute right-1.5 top-1.5 text-[#C4BCB0] hover:text-[#B85C4F]"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
                                 <div class="flex flex-wrap gap-2 pr-5">
                                     <div v-for="(img, idx) in item.images" :key="idx" class="relative w-14 h-14 rounded-xl overflow-hidden border border-[#E6E0D4] shadow-sm shrink-0">
                                         <img :src="img" @click="showImage(img)" class="w-full h-full object-cover cursor-zoom-in">
@@ -624,7 +620,7 @@
                     <div v-if="newItem.image" class="flex items-center gap-2 bg-[#F8F5EF] p-2 rounded-xl">
                         <img :src="newItem.image" class="w-10 h-10 rounded-lg object-cover">
                         <span class="text-xs font-bold text-[#5F7D6A] flex-1">圖片已就緒</span>
-                        <button @click="newItem.image = null" class="text-xs text-[#B85C4F] font-bold">移除</button>
+                        <button @click="removeNewShopImage" class="text-xs text-[#B85C4F] font-bold">移除</button>
                     </div>
                 </div>
 
@@ -747,7 +743,7 @@
                 <h3 class="text-lg font-serif-title font-bold">Google 試算表雲端設定</h3>
             </div>
             <p class="text-xs text-[#7D766B] leading-relaxed">
-                貼上 Google Apps Script 部署後的「網頁應用程式網址」，所有行程、記帳與照片將自動存入你的雲端硬碟，突破 5MB 限制。
+                貼上 Google Apps Script 部署後的「網頁應用程式網址」，所有行程與照片將自動依行程分類存入你的 picture 資料夾。
             </p>
             <div>
                 <label class="block text-xs font-bold text-[#5F584D] mb-1">Web App URL</label>
@@ -757,6 +753,17 @@
                 <button @click="saveGasUrl" class="w-full py-3 bg-[#2F4538] text-[#F7F4EE] rounded-2xl font-bold text-sm shadow-md">儲存並立即同步</button>
                 <button @click="showCloudModal = false" class="w-full py-2 text-[#8C8477] font-bold text-xs">關閉</button>
             </div>
+        </div>
+    </div>
+
+    <!-- ==================== 彈跳視窗：舊檔轉檔與雲端圖片遷移進度 ==================== -->
+    <div v-if="isImporting" class="fixed inset-0 z-[250] bg-[#1F2622]/60 backdrop-blur-sm flex items-center justify-center p-6">
+        <div class="bg-[#FFFDF9] w-full max-w-xs rounded-3xl p-6 shadow-2xl border border-[#E6E0D4] text-center space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-[#EEF4F0] text-[#2F4538] flex items-center justify-center mx-auto">
+                <i data-lucide="loader-2" class="w-6 h-6 animate-spin"></i>
+            </div>
+            <h3 class="text-base font-serif-title font-bold text-[#2C2A27]">正在轉換舊行程資料</h3>
+            <p class="text-xs font-bold text-[#7D766B] leading-relaxed">{{ importStatusText }}</p>
         </div>
     </div>
 
@@ -779,6 +786,8 @@ createApp({
         const isSyncing = ref(false);
         const syncStatus = ref('idle');
         const isUploadingImg = ref(false);
+        const isImporting = ref(false);
+        const importStatusText = ref('');
 
         const syncStatusText = computed(() => {
             if (!gasUrl.value) return '僅本機儲存';
@@ -796,6 +805,7 @@ createApp({
         const defaultRates = { JPY: 0.21, KRW: 0.024, HKD: 4.15, SGD: 24.2, USD: 32.0, EUR: 34.5, THB: 0.92, TWD: 1 };
         const defaultPackCats = ['證件票券', '衣物穿搭', '電器網卡', '常備藥品'];
         const defaultShopCats = ['藥妝保養', '伴手禮零食', '服飾精品', '代購物品'];
+        const defaultExpCats = ['餐飲', '交通', '住宿', '購物', '門票活動'];
         const newTripForm = ref({ name: '', startDate: '', endDate: '', localCurrency: 'JPY', exchangeRate: 0.21 });
 
         const currentTab = ref('overview');
@@ -828,9 +838,8 @@ createApp({
         const isEditingShopCats = ref(false);
         const newItem = ref({ name: '', cat: '藥妝保養', image: null });
 
-        const expenseCategories = ref(['餐飲', '交通', '住宿', '購物', '門票活動']);
-        // 莫蘭迪大地色圓餅圖
-        const expColors = { '餐飲': '#C87D55', '交通': '#6B8E9B', '住宿': '#2F4538', '購物': '#B5838D', '門票活動': '#D4A373' };
+        const expenseCategories = ref([...defaultExpCats]);
+        const expColors = { '餐飲': '#C87D55', '交通': '#6B8E9B', '住宿': '#2F4538', '購物': '#B5838D', '門票活動': '#D4A373', '活動': '#D4A373' };
         const expenseDisplayMode = ref('TWD');
         const newExp = ref({ date: '', category: '餐飲', amount: null, currency: 'JPY', note: '' });
         const editingExpId = ref(null);
@@ -845,9 +854,9 @@ createApp({
         const toggleMenu = (id) => { activeMenuId.value = activeMenuId.value === id ? null : id; refreshIcons(); };
         const closeMenu = () => { activeMenuId.value = null; };
 
-        const mergeCategories = (baseCats, items) => {
+        const mergeCategories = (baseCats, items, field = 'cat') => {
             const set = new Set(baseCats);
-            (items || []).forEach(i => { if (i.cat) set.add(i.cat); });
+            (items || []).forEach(i => { if (i[field]) set.add(i[field]); });
             return Array.from(set);
         };
 
@@ -871,7 +880,8 @@ createApp({
                         shopping: shoppingItems.value,
                         totalDays: totalDays.value,
                         packCategories: packCategories.value,
-                        shopCategories: shopCategories.value
+                        shopCategories: shopCategories.value,
+                        expenseCategories: expenseCategories.value
                     }));
                 }
             } catch (e) { console.warn('本機快取空間不足，改由雲端試算表保存'); }
@@ -888,27 +898,33 @@ createApp({
                     const d = json.data;
                     if (d.trips && d.trips.length > 0) {
                         allTrips.value = d.trips;
-                        localStorage.setItem('TP_PRO_TRIPS', JSON.stringify(d.trips));
+                        try { localStorage.setItem('TP_PRO_TRIPS', JSON.stringify(d.trips)); } catch (e) {}
                         d.trips.forEach(t => {
                             const tid = String(t.id);
                             const tripPack = (d.pack || []).filter(x => String(x.tripId) === tid);
                             const tripShop = (d.shopping || []).filter(x => String(x.tripId) === tid);
-                            localStorage.setItem(`TP_PRO_${tid}`, JSON.stringify({
-                                flights: (d.flights || []).filter(x => String(x.tripId) === tid),
-                                hotels: (d.hotels || []).filter(x => String(x.tripId) === tid),
-                                itinerary: (d.itinerary || []).filter(x => String(x.tripId) === tid).map(i => ({
-                                    ...i,
-                                    showMap: !!i.landmark,
-                                    showNotes: !!i.notes,
-                                    showTransport: !!i.transport,
-                                    showImages: i.images && i.images.length > 0
-                                })),
-                                pack: tripPack,
-                                expenses: (d.expenses || []).filter(x => String(x.tripId) === tid),
-                                shopping: tripShop,
-                                packCategories: mergeCategories(defaultPackCats, tripPack),
-                                shopCategories: mergeCategories(defaultShopCats, tripShop)
+                            const tripExp = (d.expenses || []).filter(x => String(x.tripId) === tid);
+                            const tripItin = (d.itinerary || []).filter(x => String(x.tripId) === tid).map(i => ({
+                                ...i,
+                                category: i.category || '景點',
+                                showMap: !!i.landmark,
+                                showNotes: !!i.notes,
+                                showTransport: !!i.transport,
+                                showImages: i.images && i.images.length > 0
                             }));
+                            try {
+                                localStorage.setItem(`TP_PRO_${tid}`, JSON.stringify({
+                                    flights: (d.flights || []).filter(x => String(x.tripId) === tid),
+                                    hotels: (d.hotels || []).filter(x => String(x.tripId) === tid),
+                                    itinerary: tripItin,
+                                    pack: tripPack,
+                                    expenses: tripExp,
+                                    shopping: tripShop,
+                                    packCategories: mergeCategories(defaultPackCats, tripPack, 'cat'),
+                                    shopCategories: mergeCategories(defaultShopCats, tripShop, 'cat'),
+                                    expenseCategories: mergeCategories(defaultExpCats, tripExp, 'category')
+                                }));
+                            } catch (e) {}
                         });
                     }
                     syncStatus.value = 'saved';
@@ -939,7 +955,7 @@ createApp({
         };
 
         const syncCurrentTripNow = async () => {
-            if (!activeTripId.value || !gasUrl.value) return;
+            if (!activeTripId.value || !gasUrl.value) return false;
             syncStatus.value = 'syncing';
             try {
                 const payload = {
@@ -959,8 +975,10 @@ createApp({
                 });
                 const json = await res.json();
                 syncStatus.value = json.status === 'ok' ? 'saved' : 'error';
+                return json.status === 'ok';
             } catch (e) {
                 syncStatus.value = 'error';
+                return false;
             }
         };
 
@@ -969,6 +987,43 @@ createApp({
             localStorage.setItem('TRAVEL_GAS_URL', gasUrl.value);
             showCloudModal.value = false;
             if (gasUrl.value) pullFromCloud(true);
+        };
+
+        // 檢查某圖片網址是否仍被其他站點/商品引用（避免跨天複製後誤刪共用圖）
+        const isImageStillUsed = (url) => {
+            const inItin = itinerary.value.some(i => (i.images || []).includes(url));
+            const inShop = shoppingItems.value.some(s => s.image === url);
+            return inItin || inShop;
+        };
+
+        // 刪除未再使用的雲端硬碟圖片（移至垃圾桶）
+        const deleteUnusedImagesFromDrive = (urls) => {
+            if (!gasUrl.value || !urls || urls.length === 0) return;
+            const toDelete = urls.filter(u => typeof u === 'string' && u.includes('googleusercontent.com/d/') && !isImageStillUsed(u));
+            if (toDelete.length === 0) return;
+            fetch(gasUrl.value, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ action: 'deleteImage', urls: toDelete })
+            }).catch(() => {});
+        };
+
+        // 上傳 Base64 至 picture / <行程名稱>
+        const uploadBase64ToDrive = async (base64, prefix = 'travel', tripName = '') => {
+            const folderTripName = (tripName || activeTripMeta.value.name || '未命名行程').trim();
+            const res = await fetch(gasUrl.value, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({
+                    action: 'uploadImage',
+                    tripName: folderTripName,
+                    base64: base64,
+                    filename: `${prefix}_${Date.now()}.jpg`
+                })
+            });
+            const json = await res.json();
+            if (json.status === 'ok' && json.url) return json.url;
+            throw new Error(json.message || '雲端上傳失敗');
         };
 
         const processAndUploadImage = (file) => {
@@ -980,12 +1035,12 @@ createApp({
                     img.src = ev.target.result;
                     img.onload = async () => {
                         const canvas = document.createElement('canvas');
-                        const maxW = gasUrl.value ? 900 : 450;
+                        const maxW = gasUrl.value ? 800 : 450;
                         let w = img.width, h = img.height;
                         if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
                         canvas.width = w; canvas.height = h;
                         canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-                        const base64 = canvas.toDataURL('image/jpeg', gasUrl.value ? 0.75 : 0.45);
+                        const base64 = canvas.toDataURL('image/jpeg', gasUrl.value ? 0.7 : 0.45);
 
                         if (!gasUrl.value) {
                             resolve(base64);
@@ -994,23 +1049,10 @@ createApp({
 
                         isUploadingImg.value = true;
                         try {
-                            const res = await fetch(gasUrl.value, {
-                                method: 'POST',
-                                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                                body: JSON.stringify({
-                                    action: 'uploadImage',
-                                    base64: base64,
-                                    filename: `travel_${Date.now()}.jpg`
-                                })
-                            });
-                            const json = await res.json();
-                            if (json.status === 'ok' && json.url) {
-                                resolve(json.url);
-                            } else {
-                                reject('雲端上傳失敗');
-                            }
+                            const url = await uploadBase64ToDrive(base64, 'travel', activeTripMeta.value.name);
+                            resolve(url);
                         } catch (err) {
-                            reject('網路錯誤');
+                            reject('雲端上傳失敗，請檢查網路或 Apps Script 權限');
                         } finally {
                             isUploadingImg.value = false;
                         }
@@ -1053,10 +1095,10 @@ createApp({
         };
 
         const deleteTrip = async (id) => {
-            if (!confirm('確定要刪除此行程嗎？（試算表內的對應資料也會一併刪除）')) return;
+            if (!confirm('確定要刪除此行程嗎？（試算表內的對應資料會一併刪除；雲端硬碟 picture 內的圖片資料夾會保留，方便你手動確認後清理）')) return;
             allTrips.value = allTrips.value.filter(t => String(t.id) !== String(id));
             localStorage.removeItem(`TP_PRO_${id}`);
-            localStorage.setItem('TP_PRO_TRIPS', JSON.stringify(allTrips.value));
+            try { localStorage.setItem('TP_PRO_TRIPS', JSON.stringify(allTrips.value)); } catch (e) {}
 
             if (gasUrl.value) {
                 try {
@@ -1078,7 +1120,14 @@ createApp({
             const cached = JSON.parse(localStorage.getItem(`TP_PRO_${trip.id}`) || '{}');
             flights.value = cached.flights || [];
             hotels.value = cached.hotels || [];
-            itinerary.value = cached.itinerary || [];
+            itinerary.value = (cached.itinerary || []).map(i => ({
+                ...i,
+                category: i.category || '景點',
+                showMap: i.showMap !== undefined ? i.showMap : !!i.landmark,
+                showNotes: i.showNotes !== undefined ? i.showNotes : !!i.notes,
+                showTransport: i.showTransport !== undefined ? i.showTransport : !!i.transport,
+                showImages: i.showImages !== undefined ? i.showImages : (i.images && i.images.length > 0)
+            }));
             packItems.value = cached.pack || [
                 { id: 1, cat: '證件票券', name: '護照（效期6個月以上）', done: false },
                 { id: 2, cat: '電器網卡', name: '網卡 / eSIM', done: false }
@@ -1086,14 +1135,16 @@ createApp({
             expenses.value = cached.expenses || [];
             shoppingItems.value = cached.shopping || [];
 
-            totalDays.value = cached.totalDays || calcTripDays(trip);
-            packCategories.value = mergeCategories(cached.packCategories || defaultPackCats, packItems.value);
-            shopCategories.value = mergeCategories(cached.shopCategories || defaultShopCats, shoppingItems.value);
+            const maxItinDay = itinerary.value.reduce((m, i) => Math.max(m, Number(i.day) || 1), 1);
+            totalDays.value = Math.max(cached.totalDays || calcTripDays(trip), maxItinDay);
+            packCategories.value = mergeCategories(cached.packCategories || defaultPackCats, packItems.value, 'cat');
+            shopCategories.value = mergeCategories(cached.shopCategories || defaultShopCats, shoppingItems.value, 'cat');
+            expenseCategories.value = mergeCategories(cached.expenseCategories || defaultExpCats, expenses.value, 'category');
             newItem.value.cat = shopCategories.value[0] || '藥妝保養';
 
             newExp.value = {
                 date: trip.startDate || new Date().toISOString().split('T')[0],
-                category: '餐飲',
+                category: expenseCategories.value[0] || '餐飲',
                 amount: null,
                 currency: trip.localCurrency || 'JPY',
                 note: ''
@@ -1209,7 +1260,13 @@ createApp({
             triggerAutoSave();
             refreshIcons();
         };
-        const removeItinerary = (id) => { itinerary.value = itinerary.value.filter(i => i.id !== id); triggerAutoSave(); };
+        const removeItinerary = (id) => {
+            const target = itinerary.value.find(i => i.id === id);
+            const imgs = target ? [...(target.images || [])] : [];
+            itinerary.value = itinerary.value.filter(i => i.id !== id);
+            deleteUnusedImagesFromDrive(imgs);
+            triggerAutoSave();
+        };
         const copyItem = (item) => { copiedItem.value = JSON.parse(JSON.stringify(item)); };
         const pasteItemAfter = (target) => {
             if (!copiedItem.value) return;
@@ -1239,7 +1296,18 @@ createApp({
             } catch (err) { alert(err); }
             e.target.value = '';
         };
-        const removeItineraryImage = (item, idx) => { item.images.splice(idx, 1); triggerAutoSave(); };
+        const removeItineraryImage = (item, idx) => {
+            const removed = item.images.splice(idx, 1);
+            deleteUnusedImagesFromDrive(removed);
+            triggerAutoSave();
+        };
+        const clearItineraryImages = (item) => {
+            const oldImgs = [...(item.images || [])];
+            item.showImages = false;
+            item.images = [];
+            deleteUnusedImagesFromDrive(oldImgs);
+            triggerAutoSave();
+        };
         const openMap = (q) => { if (q) window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`, '_blank'); };
 
         const packDoneCount = computed(() => packItems.value.filter(i => i.done).length);
@@ -1380,6 +1448,11 @@ createApp({
             } catch (err) { alert(err); }
             e.target.value = '';
         };
+        const removeNewShopImage = () => {
+            const old = newItem.value.image;
+            newItem.value.image = null;
+            if (old) deleteUnusedImagesFromDrive([old]);
+        };
         const addShopItem = () => {
             if (!newItem.value.name.trim()) return;
             shoppingItems.value.push({ ...newItem.value, id: Date.now(), done: false });
@@ -1388,7 +1461,13 @@ createApp({
             triggerAutoSave();
             refreshIcons();
         };
-        const removeShopItem = (id) => { shoppingItems.value = shoppingItems.value.filter(i => i.id !== id); triggerAutoSave(); };
+        const removeShopItem = (id) => {
+            const target = shoppingItems.value.find(i => i.id === id);
+            const img = target?.image;
+            shoppingItems.value = shoppingItems.value.filter(i => i.id !== id);
+            if (img) deleteUnusedImagesFromDrive([img]);
+            triggerAutoSave();
+        };
         const addShopCategory = () => {
             const c = prompt('新增購物分類：');
             if (c && c.trim() && !shopCategories.value.includes(c.trim())) {
@@ -1406,39 +1485,187 @@ createApp({
 
         const showImage = (img) => { previewImage.value = img; refreshIcons(); };
 
+        const detectCurrency = (data) => {
+            const name = (data.meta?.name || '').toLowerCase();
+            const airports = (data.flights || []).map(f => ((f.depAirport || '') + ' ' + (f.arrAirport || '')).toUpperCase()).join(' ');
+            if (name.includes('singapore') || name.includes('新加坡') || airports.includes('SIN')) return 'SGD';
+            if (name.includes('okinawa') || name.includes('沖繩') || name.includes('tokyo') || name.includes('japan') || name.includes('日本') || /OKA|NRT|HND|KIX|FUK/.test(airports)) return 'JPY';
+            if (name.includes('seoul') || name.includes('首爾') || name.includes('korea') || name.includes('韓國') || /ICN|GMP|PUS/.test(airports)) return 'KRW';
+            if (name.includes('hong kong') || name.includes('香港') || airports.includes('HKG')) return 'HKD';
+            const firstForeign = (data.expenses || []).find(e => e.currency && e.currency !== 'TWD');
+            if (firstForeign && defaultRates[firstForeign.currency]) return firstForeign.currency;
+            return 'JPY';
+        };
+
+        const guessItineraryCategory = (loc = '') => {
+            const s = loc.toLowerCase();
+            if (/飯店|酒店|hotel|度假村|退房|check in|民宿/.test(s)) return '住宿';
+            if (/早餐|午餐|晚餐|下午茶|飯|鍋|派|cafe|壽司|燒肉|吐司|甜品|可麗餅|拉麵|咖啡/.test(s)) return '美食';
+            if (/超市|唐吉|藥妝|購物|市場|商場|outlet|mall/.test(s)) return '購物';
+            if (/機場|取車|還車|登船|搭船|地鐵|車站/.test(s)) return '交通';
+            return '景點';
+        };
+
         const importJsonTrip = (e) => {
             const file = e.target.files[0];
             if (!file) return;
+
+            if (!gasUrl.value) {
+                const proceed = confirm('尚未設定 Google 試算表連線！\n\n建議先點右上角「設定試算表」，舊檔裡的照片才能自動歸檔到 picture 資料夾。\n\n確定要先僅匯入到本機嗎？');
+                if (!proceed) { e.target.value = ''; return; }
+            }
+
             const reader = new FileReader();
-            reader.onload = (ev) => {
+            reader.onload = async (ev) => {
+                isImporting.value = true;
+                importStatusText.value = '正在解析舊行程檔案...';
+                refreshIcons();
+
                 try {
                     const data = JSON.parse(ev.target.result);
                     const id = Date.now().toString();
+                    const detectedCurr = detectCurrency(data);
+
                     const trip = {
                         id,
-                        name: (data.meta?.name || '匯入行程'),
+                        name: (data.meta?.name || '匯入行程').trim(),
                         startDate: data.meta?.startDate || '',
                         endDate: data.meta?.endDate || '',
-                        localCurrency: 'JPY',
-                        exchangeRate: 0.21
+                        localCurrency: detectedCurr,
+                        exchangeRate: defaultRates[detectedCurr] || 1
                     };
-                    allTrips.value.unshift(trip);
-                    localStorage.setItem('TP_PRO_TRIPS', JSON.stringify(allTrips.value));
-                    localStorage.setItem(`TP_PRO_${id}`, JSON.stringify({
-                        flights: data.flights || [],
-                        hotels: [],
-                        itinerary: data.itinerary || [],
-                        pack: data.pack || [],
-                        expenses: data.expenses || [],
-                        shopping: data.shopping || [],
-                        totalDays: data.totalDays || 5,
-                        packCategories: mergeCategories(defaultPackCats, data.pack || []),
-                        shopCategories: mergeCategories(defaultShopCats, data.shopping || [])
+
+                    const rawFlights = data.flights || [];
+                    const convertedFlights = rawFlights.map((f, idx) => ({
+                        id: f.id || (Date.now() + idx),
+                        direction: f.direction || (idx === 0 ? '去程' : (idx === rawFlights.length - 1 ? '回程' : '轉機')),
+                        flightNo: (f.flightNo || '').trim(),
+                        bookingRef: (f.bookingRef || '').trim(),
+                        depAirport: (f.depAirport || '').trim().toUpperCase(),
+                        depTerminal: (f.depTerminal || '').trim(),
+                        depTz: f.depTz !== undefined ? Number(f.depTz) : 8,
+                        depDate: f.depDate || '',
+                        depTime: f.depTime || '',
+                        arrAirport: (f.arrAirport || '').trim().toUpperCase(),
+                        arrTerminal: (f.arrTerminal || '').trim(),
+                        arrTz: f.arrTz !== undefined ? Number(f.arrTz) : 8,
+                        arrDate: f.arrDate || f.depDate || '',
+                        arrTime: f.arrTime || ''
                     }));
-                    openTrip(trip);
-                    triggerAutoSave();
-                    alert('匯入成功！');
-                } catch (err) { alert('檔案格式錯誤'); }
+
+                    let totalImgs = 0;
+                    (data.itinerary || []).forEach(i => {
+                        (i.images || []).forEach(img => { if (typeof img === 'string' && img.startsWith('data:image')) totalImgs++; });
+                    });
+                    (data.shopping || []).forEach(s => {
+                        if (typeof s.image === 'string' && s.image.startsWith('data:image')) totalImgs++;
+                    });
+
+                    let uploadedCount = 0;
+                    const migrateImage = async (imgStr) => {
+                        if (!imgStr || typeof imgStr !== 'string') return '';
+                        if (!imgStr.startsWith('data:image') || !gasUrl.value) return imgStr;
+                        uploadedCount++;
+                        importStatusText.value = `正在將照片歸檔至 picture / ${trip.name} (${uploadedCount} / ${totalImgs})...`;
+                        try {
+                            return await uploadBase64ToDrive(imgStr, 'migrated', trip.name);
+                        } catch (err) {
+                            console.warn('單張圖片轉存失敗，跳過該圖', err);
+                            return '';
+                        }
+                    };
+
+                    const convertedItinerary = [];
+                    for (const item of (data.itinerary || [])) {
+                        const newImgs = [];
+                        for (const img of (item.images || [])) {
+                            const url = await migrateImage(img);
+                            if (url) newImgs.push(url);
+                        }
+                        convertedItinerary.push({
+                            id: item.id || (Date.now() + Math.floor(Math.random() * 1000)),
+                            day: Number(item.day) || 1,
+                            hour: item.hour || '',
+                            minute: item.minute || '',
+                            category: item.category || guessItineraryCategory(item.location),
+                            location: item.location || '',
+                            transport: item.transport || '',
+                            landmark: item.landmark || '',
+                            notes: item.notes || '',
+                            images: newImgs,
+                            showMap: !!item.landmark,
+                            showNotes: !!item.notes,
+                            showTransport: !!item.transport,
+                            showImages: newImgs.length > 0
+                        });
+                    }
+
+                    const convertedShopping = [];
+                    for (const s of (data.shopping || [])) {
+                        const imgUrl = await migrateImage(s.image);
+                        convertedShopping.push({
+                            id: s.id || (Date.now() + Math.floor(Math.random() * 1000)),
+                            cat: s.cat || '藥妝保養',
+                            name: s.name || '',
+                            done: !!s.done,
+                            image: imgUrl || null,
+                            note: s.note || ''
+                        });
+                    }
+
+                    const convertedPack = (data.pack || []).map((p, idx) => ({
+                        id: p.id || (Date.now() + idx),
+                        cat: p.cat || '物品',
+                        name: p.name || '',
+                        done: !!p.done
+                    }));
+
+                    const convertedExpenses = (data.expenses || []).map((ex, idx) => ({
+                        id: ex.id || (Date.now() + idx),
+                        date: ex.date || trip.startDate || '',
+                        category: ex.category || '餐飲',
+                        amount: Number(ex.amount) || 0,
+                        currency: ex.currency || detectedCurr,
+                        note: ex.note || ''
+                    }));
+
+                    allTrips.value.unshift(trip);
+                    activeTripId.value = trip.id;
+                    activeTripMeta.value = trip;
+                    flights.value = convertedFlights;
+                    hotels.value = [];
+                    itinerary.value = convertedItinerary;
+                    packItems.value = convertedPack;
+                    expenses.value = convertedExpenses;
+                    shoppingItems.value = convertedShopping;
+
+                    const maxDay = convertedItinerary.reduce((m, i) => Math.max(m, i.day), 1);
+                    totalDays.value = Math.max(Number(data.totalDays) || calcTripDays(trip), maxDay);
+                    packCategories.value = mergeCategories(defaultPackCats, convertedPack, 'cat');
+                    shopCategories.value = mergeCategories(defaultShopCats, convertedShopping, 'cat');
+                    expenseCategories.value = mergeCategories(defaultExpCats, convertedExpenses, 'category');
+                    newItem.value.cat = shopCategories.value[0] || '藥妝保養';
+
+                    saveLocalCache(trip.id);
+
+                    let cloudMsg = '（已儲存在本機）';
+                    if (gasUrl.value) {
+                        importStatusText.value = '正在將行程寫入 Google 試算表...';
+                        const ok = await syncCurrentTripNow();
+                        cloudMsg = ok
+                            ? `\n已同步寫入 Google 試算表！${uploadedCount > 0 ? `\n共歸檔 ${uploadedCount} 張照片至 picture / ${trip.name}。` : ''}`
+                            : '\n本機已匯入，但寫入試算表失敗，請稍後點右上角雲端按鈕重試。';
+                    }
+
+                    isImporting.value = false;
+                    currentTab.value = 'overview';
+                    selectedDay.value = 1;
+                    refreshIcons();
+                    alert(`「${trip.name}」匯入成功！${cloudMsg}`);
+                } catch (err) {
+                    isImporting.value = false;
+                    alert('匯入失敗：檔案格式錯誤或無法讀取 JSON。');
+                }
             };
             reader.readAsText(file);
             e.target.value = '';
@@ -1451,17 +1678,17 @@ createApp({
         });
 
         return {
-            gasUrl, gasUrlInput, showCloudModal, saveGasUrl, isSyncing, syncStatus, syncStatusText, pullFromCloud, syncCurrentTripNow, triggerAutoSave, isUploadingImg,
+            gasUrl, gasUrlInput, showCloudModal, saveGasUrl, isSyncing, syncStatus, syncStatusText, pullFromCloud, syncCurrentTripNow, triggerAutoSave, isUploadingImg, isImporting, importStatusText,
             allTrips, activeTripId, activeTripMeta, showAddModal, showTripSettingModal, newTripForm, onCurrencyPresetChange, calcTripDays, openNewTripModal, addNewTrip, deleteTrip, openTrip, closeTrip, importJsonTrip,
             currentTab, tabs, changeTab,
             flights, addFlight, removeFlight, updateFlightTZ, onDepDateChange, calculateDuration, tzOffsets,
             hotels, addHotel, removeHotel,
             totalDays, selectedDay, selectDay, updateDays, getDayDateLabel, tonightHotel, weatherData, dailyItinerary, getItineraryCatColor, addItinerary, removeItinerary, hours, minutes,
             activeMenuId, toggleMenu, closeMenu, copiedItem, copyItem, pasteItemAfter, pasteItineraryGlobal,
-            handleItineraryImageUpload, removeItineraryImage, openMap,
+            handleItineraryImageUpload, removeItineraryImage, clearItineraryImages, openMap,
             packCategories, packItems, packDoneCount, packProgress, isEditingPackCats, quickPackInputs, addQuickPackItem, removePackItem, addPackCategory, removePackCat,
             expenseCategories, expColors, expenseDisplayMode, expenses, newExp, editingExpId, extraCurrencies, totalExpenseTWD, totalExpenseLocal, formatExpensePrimary, formatExpenseSecondary, groupedExpenses, saveExpense, editExpense, cancelEditExp, removeExpense,
-            shopCategories, shoppingItems, shoppingDoneCount, isEditingShopCats, newItem, handleShoppingImageUpload, addShopItem, removeShopItem, addShopCategory, removeShopCat,
+            shopCategories, shoppingItems, shoppingDoneCount, isEditingShopCats, newItem, handleShoppingImageUpload, removeNewShopImage, addShopItem, removeShopItem, addShopCategory, removeShopCat,
             previewImage, showImage, refreshIcons
         };
     }
