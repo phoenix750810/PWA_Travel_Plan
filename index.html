@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>旅途手札 Travel Planner</title>
     
-    <link rel="manifest" href="manifest.json">
-    <link rel="apple-touch-icon" href="icon.png?v=2">
+    <link rel="manifest" href="manifest.json?v=3">
+    <link rel="apple-touch-icon" sizes="512x512" href="icon.png?v=3">
+    <link rel="icon" type="image/png" href="icon.png?v=3">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#2F4538">
@@ -18,7 +19,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
 
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&family=Oswald:wght@500;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&family=Oswald:wght@500;600&display=swap');
         
         body { 
             font-family: 'DM Sans', 'Noto Sans TC', sans-serif; 
@@ -28,14 +29,14 @@
             -webkit-tap-highlight-color: transparent;
         }
         .font-serif-title { font-family: 'Noto Serif TC', serif; letter-spacing: 0.04em; }
-        .font-num { font-family: 'Oswald', 'DM Sans', sans-serif; letter-spacing: 0.04em; }
+        .font-num { font-family: 'Oswald', 'DM Sans', sans-serif; letter-spacing: 0.03em; }
         [v-cloak] { display: none !important; }
 
         .app-card {
             background: #FFFDF9;
             border-radius: 20px;
             border: 1px solid #E6E0D4;
-            box-shadow: 0 4px 16px rgba(47, 69, 56, 0.04);
+            box-shadow: 0 3px 12px rgba(47, 69, 56, 0.04);
         }
 
         .tab-card {
@@ -43,8 +44,8 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 0.65rem 0.25rem;
-            border-radius: 16px;
+            padding: 0.55rem 0.25rem;
+            border-radius: 15px;
             background: #FFFDF9;
             border: 1px solid #E6E0D4;
             color: #7D766B;
@@ -54,7 +55,7 @@
             background: #2F4538;
             border-color: #2F4538;
             color: #F7F4EE;
-            box-shadow: 0 6px 16px rgba(47, 69, 56, 0.22);
+            box-shadow: 0 5px 14px rgba(47, 69, 56, 0.22);
             transform: translateY(-1px);
         }
 
@@ -105,6 +106,19 @@
             transition: 0.15s;
         }
         .check-circle:checked::before { transform: scale(1); }
+
+        .calc-key {
+            height: 46px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.08s ease, background-color 0.15s ease;
+            user-select: none;
+        }
+        .calc-key:active { transform: scale(0.94); }
     </style>
 </head>
 <body class="max-w-md mx-auto min-h-screen pb-24">
@@ -137,9 +151,9 @@
             </button>
         </div>
 
-        <div class="px-5 space-y-3.5 flex-1 mt-1">
-            <div v-for="trip in allTrips" :key="trip.id" @click="openTrip(trip)" class="app-card p-5 relative cursor-pointer active:scale-[0.98] transition-transform hover:border-[#2F4538]/40">
-                <div class="flex justify-between items-start gap-3">
+        <div class="px-5 space-y-3 flex-1 mt-1">
+            <div v-for="trip in allTrips" :key="trip.id" @click="openTrip(trip)" class="app-card p-4 relative cursor-pointer active:scale-[0.98] transition-transform hover:border-[#2F4538]/40">
+                <div class="flex justify-between items-center gap-3">
                     <div class="flex items-center gap-3.5 min-w-0 flex-1">
                         <div class="w-12 h-12 rounded-2xl bg-[#2F4538] text-[#F7F4EE] flex flex-col items-center justify-center shrink-0 shadow-sm">
                             <span class="text-[9px] font-bold opacity-75 tracking-widest leading-none">DAYS</span>
@@ -186,15 +200,15 @@
 
     <!-- ==================== 單一行程儀表板 ==================== -->
     <div v-else>
-        <header class="bg-[#F5F2EB]/95 backdrop-blur-md sticky top-0 z-[90] px-4 pt-5 pb-3 border-b border-[#E6E0D4]">
-            <div class="flex items-center justify-between gap-2 mb-3">
+        <header class="bg-[#F5F2EB]/95 backdrop-blur-md sticky top-0 z-[90] px-4 pt-4 pb-2.5 border-b border-[#E6E0D4]">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
                 <div class="flex items-center gap-2 min-w-0 flex-1">
-                    <button @click="closeTrip" class="w-9 h-9 rounded-xl bg-[#FFFDF9] border border-[#E6E0D4] flex items-center justify-center text-[#5F584D] shrink-0 active:scale-95">
+                    <button @click="closeTrip" class="w-8 h-8 rounded-xl bg-[#FFFDF9] border border-[#E6E0D4] flex items-center justify-center text-[#5F584D] shrink-0 active:scale-95">
                         <i data-lucide="chevron-left" class="w-5 h-5"></i>
                     </button>
                     <div class="min-w-0 flex-1">
-                        <input v-model="activeTripMeta.name" @change="triggerAutoSave" class="text-xl font-serif-title font-bold text-[#2C2A27] bg-transparent border-none p-0 w-full focus:ring-0 truncate">
-                        <p class="text-[11px] font-semibold text-[#8C8477]">{{ activeTripMeta.startDate }} — {{ activeTripMeta.endDate }}</p>
+                        <input v-model="activeTripMeta.name" @change="triggerAutoSave" class="text-lg font-serif-title font-bold text-[#2C2A27] bg-transparent border-none p-0 w-full focus:ring-0 truncate leading-tight">
+                        <p class="text-[11px] font-semibold text-[#8C8477]">{{ formatRangeShort(activeTripMeta.startDate, activeTripMeta.endDate) }}</p>
                     </div>
                 </div>
 
@@ -205,141 +219,258 @@
                 </button>
             </div>
 
-            <nav class="grid grid-cols-5 gap-2">
+            <nav class="grid grid-cols-5 gap-1.5">
                 <button v-for="t in tabs" :key="t.id" @click="changeTab(t.id)" :class="{'active': currentTab === t.id}" class="tab-card">
-                    <i :data-lucide="t.icon" class="w-5 h-5 mb-1"></i>
+                    <i :data-lucide="t.icon" class="w-[18px] h-[18px] mb-0.5"></i>
                     <span class="text-[11px] font-bold tracking-tight">{{ t.name }}</span>
                 </button>
             </nav>
         </header>
 
-        <main class="px-4 pt-4 space-y-4">
+        <main class="px-4 pt-3.5 space-y-4">
 
-            <!-- ==================== TAB 1: 總覽 (機票 & 住宿速查) ==================== -->
-            <section v-if="currentTab === 'overview'" class="space-y-5">
-                <div class="bg-[#2F4538] text-[#F7F4EE] px-4 py-3 rounded-2xl flex items-center justify-between shadow-sm">
-                    <div class="flex items-center gap-2.5">
-                        <span class="bg-[#C87D55] text-[#FFFDF9] font-num font-semibold text-sm px-2.5 py-0.5 rounded-lg">{{ totalDays }} 天</span>
-                        <span class="text-xs font-medium text-[#E8DFD1]">當地幣別：{{ activeTripMeta.localCurrency }} (1 : {{ activeTripMeta.exchangeRate }})</span>
+            <!-- ==================== TAB 1: 總覽 (文青插畫封面 + 緊湊機酒卡片) ==================== -->
+            <section v-if="currentTab === 'overview'" class="space-y-4">
+
+                <!-- 精緻文青手繪感插畫封面 Banner -->
+                <div class="rounded-[24px] overflow-hidden shadow-md border border-[#E6E0D4] relative bg-[#23352B]">
+                    <!-- 4款可切換的內建向量插畫 -->
+                    <div class="w-full h-[142px] relative overflow-hidden">
+                        <!-- 主題 1: 星夜屋台 (night) -->
+                        <svg v-if="currentCoverTheme === 'night'" viewBox="0 0 400 160" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+                            <rect width="400" height="160" fill="#1F3027"/>
+                            <circle cx="332" cy="36" r="18" fill="#E9B872"/>
+                            <circle cx="52" cy="28" r="1.8" fill="#F5F2EB" opacity="0.8"/>
+                            <circle cx="118" cy="42" r="1.5" fill="#F5F2EB" opacity="0.7"/>
+                            <circle cx="195" cy="22" r="2" fill="#F5F2EB" opacity="0.9"/>
+                            <circle cx="268" cy="30" r="1.5" fill="#F5F2EB" opacity="0.7"/>
+                            <!-- 遠景塔與城市剪影 -->
+                            <path d="M52 118 L60 44 L66 44 L74 118 Z" fill="#3B5949"/>
+                            <rect x="62" y="26" width="2" height="20" fill="#D5CEC2"/>
+                            <rect x="54" y="64" width="18" height="6" rx="2" fill="#527562"/>
+                            <rect x="18" y="88" width="28" height="32" fill="#2B4236"/>
+                            <rect x="92" y="74" width="32" height="46" fill="#2B4236"/>
+                            <rect x="132" y="92" width="22" height="28" fill="#263B30"/>
+                            <rect x="342" y="84" width="44" height="36" fill="#2B4236"/>
+                            <!-- 暖光屋台攤車 -->
+                            <rect x="184" y="58" width="132" height="60" rx="4" fill="#3E5849"/>
+                            <path d="M174 58 L326 58 L318 46 L182 46 Z" fill="#C87D55"/>
+                            <!-- 屋台暖簾 -->
+                            <rect x="192" y="62" width="26" height="18" rx="2" fill="#F7F4EE"/>
+                            <rect x="222" y="62" width="26" height="18" rx="2" fill="#F7F4EE"/>
+                            <rect x="252" y="62" width="26" height="18" rx="2" fill="#F7F4EE"/>
+                            <rect x="282" y="62" width="26" height="18" rx="2" fill="#F7F4EE"/>
+                            <circle cx="205" cy="71" r="2.2" fill="#C87D55"/>
+                            <circle cx="235" cy="71" r="2.2" fill="#2F4538"/>
+                            <circle cx="265" cy="71" r="2.2" fill="#C87D55"/>
+                            <circle cx="295" cy="71" r="2.2" fill="#2F4538"/>
+                            <!-- 提燈 -->
+                            <ellipse cx="176" cy="72" rx="6" ry="9" fill="#E69A6B"/>
+                            <ellipse cx="324" cy="72" rx="6" ry="9" fill="#E69A6B"/>
+                            <!-- 檯面與人影 -->
+                            <rect x="190" y="96" width="120" height="8" rx="2" fill="#E9B872"/>
+                            <circle cx="230" cy="88" r="5" fill="#1F3027"/>
+                            <circle cx="268" cy="88" r="5" fill="#1F3027"/>
+                            <!-- 河岸波紋 -->
+                            <rect y="118" width="400" height="42" fill="#2F5243"/>
+                            <path d="M24 134 Q42 128 60 134 T96 134" stroke="#9BC0AD" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>
+                            <path d="M265 138 Q285 132 305 138 T345 138" stroke="#9BC0AD" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>
+                        </svg>
+
+                        <!-- 主題 2: 海島微風 (beach) -->
+                        <svg v-else-if="currentCoverTheme === 'beach'" viewBox="0 0 400 160" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+                            <rect width="400" height="160" fill="#E8DFCE"/>
+                            <circle cx="295" cy="56" r="28" fill="#C87D55"/>
+                            <!-- 雲朵 -->
+                            <path d="M55 44 H110 A10 10 0 0 0 110 30 A14 14 0 0 0 84 26 A10 10 0 0 0 55 44 Z" fill="#FFFDF9" opacity="0.85"/>
+                            <!-- 遠山海岬 -->
+                            <path d="M0 104 Q70 72 155 104 Z" fill="#5F7D6A" opacity="0.7"/>
+                            <!-- 海洋層次 -->
+                            <rect y="100" width="400" height="60" fill="#3C6B66"/>
+                            <path d="M0 114 Q50 106 100 114 T200 114 T300 114 T400 114 V160 H0 Z" fill="#2F5450"/>
+                            <!-- 帆船 -->
+                            <path d="M188 98 L202 64 L212 98 Z" fill="#FFFDF9"/>
+                            <path d="M184 100 H218 L212 106 H190 Z" fill="#C87D55"/>
+                            <!-- 椰子樹剪影 -->
+                            <path d="M36 160 Q52 110 66 76" stroke="#23352B" stroke-width="6" fill="none" stroke-linecap="round"/>
+                            <path d="M66 76 Q42 64 26 78" stroke="#23352B" stroke-width="4" fill="none" stroke-linecap="round"/>
+                            <path d="M66 76 Q88 58 106 72" stroke="#23352B" stroke-width="4" fill="none" stroke-linecap="round"/>
+                            <path d="M66 76 Q58 50 42 48" stroke="#23352B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                            <path d="M66 76 Q86 78 98 92" stroke="#23352B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                            <!-- 陽光水面反光 -->
+                            <line x1="278" y1="112" x2="314" y2="112" stroke="#E9B872" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+                            <line x1="286" y1="122" x2="306" y2="122" stroke="#E9B872" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                        </svg>
+
+                        <!-- 主題 3: 山林紙飛機 (mountain) -->
+                        <svg v-else-if="currentCoverTheme === 'mountain'" viewBox="0 0 400 160" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+                            <rect width="400" height="160" fill="#2F4538"/>
+                            <circle cx="242" cy="72" r="24" fill="#C87D55"/>
+                            <!-- 虛線航跡與紙飛機 -->
+                            <path d="M88 106 Q135 28 245 40" stroke="#F7F4EE" stroke-width="2" stroke-dasharray="5 5" fill="none" opacity="0.75"/>
+                            <path d="M250 38 L286 24 L268 50 L262 41 Z" fill="#F7F4EE"/>
+                            <path d="M250 38 L262 41 L286 24" stroke="#2F4538" stroke-width="1.2" fill="none"/>
+                            <!-- 層疊山稜 -->
+                            <path d="M-10 160 L92 78 L185 160 Z" fill="#23352B"/>
+                            <path d="M98 160 L205 64 L320 160 Z" fill="#3F5C4B"/>
+                            <path d="M225 160 L322 86 L415 160 Z" fill="#25382E"/>
+                            <path d="M168 97 L205 64 L236 92" stroke="#F7F4EE" stroke-width="2" fill="none" opacity="0.65"/>
+                        </svg>
+
+                        <!-- 主題 4: 城市漫步 (city) -->
+                        <svg v-else viewBox="0 0 400 160" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+                            <rect width="400" height="160" fill="#EFE7D8"/>
+                            <circle cx="92" cy="48" r="24" fill="#C87D55" opacity="0.9"/>
+                            <!-- 建築群 -->
+                            <rect x="24" y="76" width="42" height="84" rx="3" fill="#5F7D6A"/>
+                            <rect x="76" y="54" width="52" height="106" rx="3" fill="#2F4538"/>
+                            <rect x="138" y="88" width="46" height="72" rx="3" fill="#7D9685"/>
+                            <rect x="196" y="64" width="58" height="96" rx="3" fill="#2F4538"/>
+                            <rect x="264" y="42" width="48" height="118" rx="3" fill="#3E5849"/>
+                            <rect x="322" y="82" width="54" height="78" rx="3" fill="#5F7D6A"/>
+                            <!-- 窗格暖燈 -->
+                            <rect x="88" y="68" width="8" height="10" rx="1" fill="#F5E1BE"/>
+                            <rect x="106" y="68" width="8" height="10" rx="1" fill="#F5E1BE"/>
+                            <rect x="88" y="88" width="8" height="10" rx="1" fill="#F5E1BE"/>
+                            <rect x="210" y="78" width="10" height="12" rx="1" fill="#F5E1BE"/>
+                            <rect x="230" y="78" width="10" height="12" rx="1" fill="#F5E1BE"/>
+                            <rect x="278" y="58" width="8" height="10" rx="1" fill="#F5E1BE"/>
+                            <rect x="292" y="58" width="8" height="10" rx="1" fill="#F5E1BE"/>
+                            <rect x="278" y="76" width="8" height="10" rx="1" fill="#F5E1BE"/>
+                            <!-- 街道樹與弧線 -->
+                            <circle cx="162" cy="146" r="14" fill="#C87D55"/>
+                            <circle cx="348" cy="148" r="16" fill="#C87D55"/>
+                        </svg>
+
+                        <!-- 底部漸層與資訊列 -->
+                        <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/55 to-transparent flex items-end justify-between px-4 pb-2.5">
+                            <div class="flex items-center gap-2 text-[#FFFDF9]">
+                                <span class="bg-[#C87D55] text-white font-num text-xs font-bold px-2 py-0.5 rounded-md">{{ totalDays }} 天</span>
+                                <span class="text-xs font-bold drop-shadow-sm">{{ activeTripMeta.localCurrency }} 匯率 {{ activeTripMeta.exchangeRate }}</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button @click="cycleCoverTheme" class="px-2.5 py-1 rounded-full bg-black/35 hover:bg-black/50 backdrop-blur-md text-[11px] font-bold text-[#F7F4EE] border border-white/20 flex items-center gap-1">
+                                    <i data-lucide="image" class="w-3 h-3"></i> 換封面
+                                </button>
+                                <button @click="showTripSettingModal = true" class="px-2.5 py-1 rounded-full bg-black/35 hover:bg-black/50 backdrop-blur-md text-[11px] font-bold text-[#F7F4EE] border border-white/20">
+                                    設定
+                                </button>
+                            </div>
+                        </div>
                     </div>
-                    <button @click="showTripSettingModal = true" class="text-xs font-bold text-[#D5CEC2] hover:text-white underline">設定</button>
                 </div>
 
-                <!-- 航班資訊 -->
+                <!-- 航班資訊 (參考截圖緊湊登機證風格，附訂位代號) -->
                 <div>
-                    <div class="flex items-center justify-between mb-2.5 px-1">
+                    <div class="flex items-center justify-between mb-2 px-1">
                         <h3 class="text-sm font-serif-title font-bold text-[#2C2A27] flex items-center gap-1.5">
                             <i data-lucide="plane" class="w-4 h-4 text-[#2F4538]"></i> 航班資訊
                         </h3>
-                        <button @click="addFlight" class="text-xs font-bold text-[#2F4538] bg-[#FFFDF9] border border-[#E6E0D4] px-3 py-1 rounded-full shadow-sm hover:bg-[#EFEAE0]">+ 新增航班</button>
+                        <button @click="openNewFlightModal" class="text-xs font-bold text-[#2F4538] bg-[#FFFDF9] border border-[#E6E0D4] px-3 py-1 rounded-full shadow-sm hover:bg-[#EFEAE0]">+ 新增航班</button>
                     </div>
 
-                    <div class="space-y-3">
-                        <div v-for="f in flights" :key="f.id" class="app-card overflow-hidden">
-                            <div class="bg-[#2F4538] text-[#F7F4EE] px-4 py-2.5 flex items-center justify-between">
-                                <div class="flex items-center gap-2">
-                                    <select v-model="f.direction" @change="triggerAutoSave" class="bg-[#F7F4EE]/15 text-[#F7F4EE] border-none text-xs font-bold px-2 py-0.5 rounded-md focus:ring-0">
-                                        <option value="去程" class="text-[#2C2A27]">去程</option>
-                                        <option value="回程" class="text-[#2C2A27]">回程</option>
-                                        <option value="轉機" class="text-[#2C2A27]">轉機</option>
-                                    </select>
-                                    <span class="text-xs font-medium text-[#D5CEC2]">{{ f.depDate || '選擇日期' }}</span>
+                    <div class="space-y-2.5">
+                        <div v-for="f in flights" :key="f.id" @click="openEditFlightModal(f)" class="app-card p-3.5 cursor-pointer active:scale-[0.99] transition hover:border-[#2F4538]/40">
+                            <!-- 深綠圓角標題條：左邊去回程+日期，右邊暖陶土訂位代號徽章 -->
+                            <div class="bg-[#2F4538] text-[#F7F4EE] rounded-xl px-3.5 py-2 flex items-center justify-between">
+                                <div class="text-[13px] font-bold tracking-wide">
+                                    {{ f.direction || '去程' }} · {{ formatFlightDateChip(f.depDate) }}
                                 </div>
-                                <div class="flex items-center gap-2">
-                                    <input v-model="f.bookingRef" @change="triggerAutoSave" class="bg-[#C87D55]/30 text-[#F7E5D8] placeholder-[#F7E5D8]/50 border-none text-[11px] font-num font-bold px-2 py-0.5 rounded w-20 text-center uppercase" placeholder="訂位代號">
-                                    <button @click="removeFlight(f.id)" class="text-[#C4BCB0] hover:text-[#F2B8B5]"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                                <div class="flex items-center gap-1.5">
+                                    <span v-if="f.bookingRef" class="bg-[#C87D55] text-[#FFFDF9] font-num font-bold text-[11px] px-2.5 py-0.5 rounded-md tracking-wider uppercase">{{ f.bookingRef }}</span>
+                                    <span v-else class="text-[11px] text-[#D5CEC2]/70">點擊編輯</span>
                                 </div>
                             </div>
 
-                            <div class="p-4">
-                                <div class="mb-3">
-                                    <input v-model="f.flightNo" @change="triggerAutoSave" class="w-full bg-transparent border-none p-0 text-sm font-bold text-[#4A453E] placeholder-[#C4BCB0] focus:ring-0" placeholder="輸入航空公司與班號 (例：星宇航空 JX771)">
+                            <!-- 航班編號 -->
+                            <div class="mt-2.5 px-0.5 flex items-center justify-between">
+                                <span class="text-[15px] font-bold text-[#2C2A27]">{{ f.flightNo || '未填寫班號' }}</span>
+                                <i data-lucide="pencil" class="w-3.5 h-3.5 text-[#B5ADA0]"></i>
+                            </div>
+
+                            <!-- 虛線分隔 -->
+                            <div class="border-t-2 border-dashed border-[#E6E0D4] my-2.5"></div>
+
+                            <!-- 精簡三欄：出發 / 飛機與時長 / 抵達 -->
+                            <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-0.5">
+                                <!-- 出發 -->
+                                <div>
+                                    <div class="text-[11px] font-bold text-[#8C8477]">出發</div>
+                                    <div class="text-[17px] font-extrabold text-[#2C2A27] leading-snug mt-0.5">
+                                        <span class="font-num tracking-wide">{{ (f.depAirport || 'DEP').toUpperCase() }}</span>
+                                        <span class="text-[15px] font-bold ml-1">{{ getAirportCity(f.depAirport) }}</span>
+                                    </div>
+                                    <div class="text-[12px] font-semibold text-[#5F584D] mt-0.5">{{ f.depTerminal || '—' }}</div>
+                                    <div class="text-[15px] font-bold text-[#2C2A27] mt-1">
+                                        <span class="font-num">{{ f.depTime || '--:--' }}</span>
+                                        <span class="text-[11px] font-semibold text-[#7D766B] ml-0.5">({{ getTzShortName(f.depAirport, f.depTz) }})</span>
+                                    </div>
                                 </div>
 
-                                <div class="border-t border-dashed border-[#E6E0D4] pt-3 flex items-center justify-between">
-                                    <div class="w-[34%]">
-                                        <span class="text-[10px] font-bold text-[#8C8477] block">出發</span>
-                                        <input v-model="f.depAirport" @input="updateFlightTZ(f, 'dep')" @change="triggerAutoSave" class="text-2xl font-num font-semibold text-[#2C2A27] bg-transparent border-none p-0 w-full uppercase focus:ring-0" placeholder="RMQ">
-                                        <input v-model="f.depTerminal" @change="triggerAutoSave" class="text-xs font-bold text-[#7D766B] bg-transparent border-none p-0 w-full mt-0.5 focus:ring-0" placeholder="航廈">
-                                    </div>
-
-                                    <div class="flex-1 flex flex-col items-center px-1">
-                                        <i data-lucide="plane" class="w-5 h-5 text-[#C87D55] mb-1"></i>
-                                        <span class="text-[11px] font-bold text-[#5F584D] bg-[#F2EDE3] px-2.5 py-0.5 rounded-full">{{ calculateDuration(f) }}</span>
-                                    </div>
-
-                                    <div class="w-[34%] text-right">
-                                        <span class="text-[10px] font-bold text-[#8C8477] block">抵達</span>
-                                        <input v-model="f.arrAirport" @input="updateFlightTZ(f, 'arr')" @change="triggerAutoSave" class="text-2xl font-num font-semibold text-[#2C2A27] bg-transparent border-none p-0 w-full text-right uppercase focus:ring-0" placeholder="ICN">
-                                        <input v-model="f.arrTerminal" @change="triggerAutoSave" class="text-xs font-bold text-[#7D766B] bg-transparent border-none p-0 w-full text-right mt-0.5 focus:ring-0" placeholder="航廈">
-                                    </div>
+                                <!-- 中央飛機與時長 -->
+                                <div class="flex flex-col items-center justify-center px-1">
+                                    <i data-lucide="plane" class="w-5 h-5 text-[#C87D55] mb-1"></i>
+                                    <span class="text-[12px] font-bold text-[#5F584D] whitespace-nowrap">{{ calculateDuration(f) }}</span>
                                 </div>
 
-                                <div class="grid grid-cols-2 gap-2.5 mt-3 pt-3 border-t border-[#F0EBE1]">
-                                    <div class="bg-[#F8F5EF] p-2.5 rounded-xl">
-                                        <div class="flex justify-between items-center mb-1">
-                                            <input type="date" v-model="f.depDate" @change="onDepDateChange(f)" class="bg-transparent border-none p-0 text-[11px] font-bold text-[#7D766B] w-24">
-                                            <select v-model="f.depTz" @change="triggerAutoSave" class="bg-[#FFFDF9] text-[10px] font-bold text-[#7D766B] px-1.5 py-0.5 rounded border border-[#E6E0D4]">
-                                                <option v-for="o in tzOffsets" :value="o">UTC{{ o >= 0 ? '+' + o : o }}</option>
-                                            </select>
-                                        </div>
-                                        <input type="time" v-model="f.depTime" @change="triggerAutoSave" class="bg-transparent border-none p-0 text-lg font-num font-semibold text-[#2C2A27] w-full">
+                                <!-- 抵達 -->
+                                <div class="text-right">
+                                    <div class="text-[11px] font-bold text-[#8C8477]">抵達</div>
+                                    <div class="text-[17px] font-extrabold text-[#2C2A27] leading-snug mt-0.5">
+                                        <span class="font-num tracking-wide">{{ (f.arrAirport || 'ARR').toUpperCase() }}</span>
+                                        <span class="text-[15px] font-bold ml-1">{{ getAirportCity(f.arrAirport) }}</span>
                                     </div>
-
-                                    <div class="bg-[#F8F5EF] p-2.5 rounded-xl">
-                                        <div class="flex justify-between items-center mb-1">
-                                            <input type="date" v-model="f.arrDate" @change="triggerAutoSave" class="bg-transparent border-none p-0 text-[11px] font-bold text-[#7D766B] w-24">
-                                            <select v-model="f.arrTz" @change="triggerAutoSave" class="bg-[#FFFDF9] text-[10px] font-bold text-[#7D766B] px-1.5 py-0.5 rounded border border-[#E6E0D4]">
-                                                <option v-for="o in tzOffsets" :value="o">UTC{{ o >= 0 ? '+' + o : o }}</option>
-                                            </select>
-                                        </div>
-                                        <input type="time" v-model="f.arrTime" @change="triggerAutoSave" class="bg-transparent border-none p-0 text-lg font-num font-semibold text-[#2C2A27] w-full">
+                                    <div class="text-[12px] font-semibold text-[#5F584D] mt-0.5">{{ f.arrTerminal || '—' }}</div>
+                                    <div class="text-[15px] font-bold text-[#2C2A27] mt-1">
+                                        <span class="font-num">{{ f.arrTime || '--:--' }}</span>
+                                        <span class="text-[11px] font-semibold text-[#7D766B] ml-0.5">({{ getTzShortName(f.arrAirport, f.arrTz) }})</span>
                                     </div>
                                 </div>
                             </div>
+                        </div>
+
+                        <p v-if="flightTzNote" class="text-[12px] font-semibold text-[#7D766B] px-1 pt-0.5">
+                            {{ flightTzNote }}
+                        </p>
+
+                        <div v-if="flights.length === 0" @click="openNewFlightModal" class="text-center py-6 text-xs font-bold text-[#8C8477] bg-[#FFFDF9] rounded-2xl border border-dashed border-[#DFD8CA] cursor-pointer">
+                            點擊新增去程與回程航班資訊
                         </div>
                     </div>
                 </div>
 
-                <!-- 住宿速查 -->
+                <!-- 住宿速查 (同步精簡緊湊版) -->
                 <div>
-                    <div class="flex items-center justify-between mb-2.5 px-1">
+                    <div class="flex items-center justify-between mb-2 px-1">
                         <h3 class="text-sm font-serif-title font-bold text-[#2C2A27] flex items-center gap-1.5">
                             <i data-lucide="building-2" class="w-4 h-4 text-[#2F4538]"></i> 住宿速查
                         </h3>
-                        <button @click="addHotel" class="text-xs font-bold text-[#2F4538] bg-[#FFFDF9] border border-[#E6E0D4] px-3 py-1 rounded-full shadow-sm hover:bg-[#EFEAE0]">+ 新增住宿</button>
+                        <button @click="openNewHotelModal" class="text-xs font-bold text-[#2F4538] bg-[#FFFDF9] border border-[#E6E0D4] px-3 py-1 rounded-full shadow-sm hover:bg-[#EFEAE0]">+ 新增住宿</button>
                     </div>
 
-                    <div class="space-y-3">
-                        <div v-for="h in hotels" :key="h.id" class="app-card p-4 space-y-2.5">
+                    <div class="space-y-2.5">
+                        <div v-for="h in hotels" :key="h.id" @click="openEditHotelModal(h)" class="app-card p-3.5 cursor-pointer active:scale-[0.99] transition hover:border-[#2F4538]/40">
                             <div class="flex items-start justify-between gap-2">
-                                <input v-model="h.name" @change="triggerAutoSave" class="flex-1 text-base font-serif-title font-bold text-[#2C2A27] bg-transparent border-none p-0 focus:ring-0" placeholder="輸入飯店 / 民宿名稱...">
-                                <button @click="removeHotel(h.id)" class="text-[#C4BCB0] hover:text-[#B85C4F]"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
-                            </div>
-
-                            <div class="grid grid-cols-2 gap-2 text-xs">
-                                <div class="bg-[#F8F5EF] px-3 py-2 rounded-xl">
-                                    <span class="text-[10px] font-bold text-[#8C8477] block">入住 Check-in</span>
-                                    <input type="date" v-model="h.checkIn" @change="triggerAutoSave" class="bg-transparent border-none p-0 text-xs font-bold text-[#4A453E] w-full mt-0.5">
+                                <div class="min-w-0 flex-1">
+                                    <div class="text-[15px] font-serif-title font-bold text-[#2C2A27] leading-snug">{{ h.name || '未命名住宿' }}</div>
+                                    <div class="flex items-center gap-1.5 mt-1 text-[12px] font-semibold text-[#5F584D]">
+                                        <i data-lucide="calendar" class="w-3.5 h-3.5 text-[#C87D55] shrink-0"></i>
+                                        <span>{{ formatShortDate(h.checkIn) }} → {{ formatShortDate(h.checkOut) }}</span>
+                                        <span v-if="calcNights(h.checkIn, h.checkOut)" class="bg-[#EFEAE0] text-[#5F584D] text-[10px] font-bold px-1.5 py-0.5 rounded">{{ calcNights(h.checkIn, h.checkOut) }} 晚</span>
+                                    </div>
                                 </div>
-                                <div class="bg-[#F8F5EF] px-3 py-2 rounded-xl">
-                                    <span class="text-[10px] font-bold text-[#8C8477] block">退房 Check-out</span>
-                                    <input type="date" v-model="h.checkOut" @change="triggerAutoSave" class="bg-transparent border-none p-0 text-xs font-bold text-[#4A453E] w-full mt-0.5">
-                                </div>
-                            </div>
-
-                            <div class="flex items-center gap-2">
-                                <input v-model="h.address" @change="triggerAutoSave" class="flex-1 bg-[#F8F5EF] px-3 py-2 rounded-xl text-xs font-semibold text-[#5F584D] border-none" placeholder="輸入飯店地址或地標...">
-                                <button @click="openMap(h.address || h.name)" class="px-3 py-2 bg-[#F6EBE4] text-[#B36640] rounded-xl text-xs font-bold flex items-center gap-1 shrink-0 border border-[#EBD5C7]">
+                                <button @click.stop="openMap(h.address || h.name)" class="px-2.5 py-1.5 bg-[#F6EBE4] text-[#B36640] rounded-xl text-xs font-bold flex items-center gap-1 shrink-0 border border-[#EBD5C7]">
                                     <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> 地圖
                                 </button>
                             </div>
-
-                            <input v-model="h.notes" @change="triggerAutoSave" class="w-full bg-[#F8F5EF] px-3 py-2 rounded-xl text-xs font-medium text-[#7D766B] border-none" placeholder="訂房代號、寄放行李或交通備註...">
+                            <div v-if="h.address || h.notes" class="mt-2 pt-2 border-t border-[#F2EDE3] space-y-1 text-xs">
+                                <p v-if="h.address" class="text-[#5F584D] font-medium truncate">{{ h.address }}</p>
+                                <p v-if="h.notes" class="text-[#8C8477] font-medium">{{ h.notes }}</p>
+                            </div>
                         </div>
 
-                        <div v-if="hotels.length === 0" class="text-center py-6 text-xs font-bold text-[#8C8477] bg-[#FFFDF9] rounded-2xl border border-dashed border-[#DFD8CA]">
-                            點擊右上角「+ 新增住宿」記錄飯店資訊
+                        <div v-if="hotels.length === 0" @click="openNewHotelModal" class="text-center py-5 text-xs font-bold text-[#8C8477] bg-[#FFFDF9] rounded-2xl border border-dashed border-[#DFD8CA] cursor-pointer">
+                            點擊新增飯店入住日期、地址與訂房代號
                         </div>
                     </div>
                 </div>
@@ -389,7 +520,7 @@
                             </div>
                         </div>
 
-                        <div class="app-card p-4 border-l-4" :style="{ borderLeftColor: getItineraryCatColor(item.category) }">
+                        <div class="app-card p-3.5 border-l-4" :style="{ borderLeftColor: getItineraryCatColor(item.category) }">
                             <div class="flex items-start justify-between gap-2">
                                 <div class="flex items-center gap-2 flex-wrap">
                                     <div class="flex items-center bg-[#F2EDE3] px-2 py-1 rounded-lg">
@@ -427,7 +558,7 @@
 
                             <input v-model="item.location" @change="triggerAutoSave" class="w-full text-base font-bold text-[#2C2A27] bg-transparent border-none p-0 mt-2 focus:ring-0" placeholder="輸入景點 / 餐廳名稱...">
 
-                            <div v-if="item.showMap || item.landmark" class="mt-2.5 flex items-center gap-1.5 bg-[#EDF2F4] border border-[#D8E3E7] px-3 py-2 rounded-xl">
+                            <div v-if="item.showMap || item.landmark" class="mt-2 flex items-center gap-1.5 bg-[#EDF2F4] border border-[#D8E3E7] px-3 py-1.5 rounded-xl">
                                 <i data-lucide="navigation" class="w-3.5 h-3.5 text-[#4A6B78] shrink-0"></i>
                                 <input v-model="item.landmark" @change="triggerAutoSave" class="flex-1 bg-transparent border-none p-0 text-xs font-bold text-[#2F4852] placeholder-[#8CA3AD] focus:ring-0" placeholder="輸入 Google 地圖搜尋關鍵字...">
                                 <button @click="openMap(item.landmark || item.location)" class="text-[11px] font-bold bg-[#4A6B78] text-white px-2.5 py-0.5 rounded-md shrink-0">導航</button>
@@ -439,7 +570,7 @@
                                 <button @click="item.showNotes=false; item.notes=''; triggerAutoSave()" class="absolute right-2 top-2 text-[#C4BCB0] hover:text-[#B85C4F]"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
                             </div>
 
-                            <div v-if="item.showImages || (item.images && item.images.length > 0)" class="mt-2.5 bg-[#F8F5EF] p-2 rounded-xl relative">
+                            <div v-if="item.showImages || (item.images && item.images.length > 0)" class="mt-2 bg-[#F8F5EF] p-2 rounded-xl relative">
                                 <button @click="clearItineraryImages(item)" class="absolute right-1.5 top-1.5 text-[#C4BCB0] hover:text-[#B85C4F]"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
                                 <div class="flex flex-wrap gap-2 pr-5">
                                     <div v-for="(img, idx) in item.images" :key="idx" class="relative w-14 h-14 rounded-xl overflow-hidden border border-[#E6E0D4] shadow-sm shrink-0">
@@ -511,88 +642,157 @@
                 </div>
             </section>
 
-            <!-- ==================== TAB 4: 記帳 (雙幣別切換) ==================== -->
-            <section v-if="currentTab === 'expense'" class="space-y-4">
-                <div class="bg-gradient-to-br from-[#23352B] to-[#2F4538] text-[#F7F4EE] p-5 rounded-3xl shadow-md">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-[10px] font-bold tracking-[0.18em] text-[#D5CEC2] uppercase">TOTAL EXPENSE</span>
-                        <div class="bg-[#F7F4EE]/12 p-0.5 rounded-xl flex text-[11px] font-bold">
-                            <button @click="expenseDisplayMode = 'TWD'" class="px-2.5 py-1 rounded-lg transition" :class="expenseDisplayMode === 'TWD' ? 'bg-[#F7F4EE] text-[#2F4538] shadow-sm' : 'text-[#D5CEC2]'">台幣 TWD</button>
-                            <button @click="expenseDisplayMode = 'LOCAL'" class="px-2.5 py-1 rounded-lg transition" :class="expenseDisplayMode === 'LOCAL' ? 'bg-[#F7F4EE] text-[#2F4538] shadow-sm' : 'text-[#D5CEC2]'">當地 {{ activeTripMeta.localCurrency }}</button>
+            <!-- ==================== TAB 4: 記帳 (TravelSpend 質感雙卡 + 明細/統計切換) ==================== -->
+            <section v-if="currentTab === 'expense'" class="space-y-3.5 pb-16">
+                
+                <!-- 雙指標卡片：總花費 & 日均花費 (點擊切換台幣 / 當地貨幣) -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div @click="toggleExpenseDisplayMode" class="app-card p-3.5 cursor-pointer active:scale-[0.98] transition">
+                        <div class="flex items-center justify-between text-[11px] font-bold text-[#8C8477]">
+                            <span>總花費 ({{ expenseDisplayMode === 'TWD' ? 'TWD' : activeTripMeta.localCurrency }})</span>
+                            <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-[#C87D55]"></i>
+                        </div>
+                        <div class="text-xl font-num font-bold text-[#2C2A27] mt-1 tracking-wide truncate">
+                            {{ expenseDisplayMode === 'TWD' ? 'NT$ ' + Math.round(totalExpenseTWD).toLocaleString() : getCurrencySymbol(activeTripMeta.localCurrency) + ' ' + Math.round(totalExpenseLocal).toLocaleString() }}
+                        </div>
+                        <div class="text-[10px] font-semibold text-[#8C8477] mt-0.5 truncate">
+                            {{ expenseDisplayMode === 'TWD' ? '≈ ' + getCurrencySymbol(activeTripMeta.localCurrency) + ' ' + Math.round(totalExpenseLocal).toLocaleString() : '≈ NT$ ' + Math.round(totalExpenseTWD).toLocaleString() }}
                         </div>
                     </div>
 
-                    <div v-if="expenseDisplayMode === 'TWD'">
-                        <div class="text-3xl font-num font-semibold tracking-wide">NT$ {{ Math.round(totalExpenseTWD).toLocaleString() }}</div>
-                        <div class="text-xs text-[#D5CEC2] font-medium mt-1">約 {{ activeTripMeta.localCurrency }} {{ Math.round(totalExpenseLocal).toLocaleString() }}</div>
-                    </div>
-                    <div v-else>
-                        <div class="text-3xl font-num font-semibold tracking-wide">{{ activeTripMeta.localCurrency }} {{ Math.round(totalExpenseLocal).toLocaleString() }}</div>
-                        <div class="text-xs text-[#D5CEC2] font-medium mt-1">約 NT$ {{ Math.round(totalExpenseTWD).toLocaleString() }}（匯率 {{ activeTripMeta.exchangeRate }}）</div>
+                    <div @click="toggleExpenseDisplayMode" class="app-card p-3.5 cursor-pointer active:scale-[0.98] transition">
+                        <div class="flex items-center justify-between text-[11px] font-bold text-[#8C8477]">
+                            <span>日均花費 ({{ totalDays }}天)</span>
+                            <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-[#C87D55]"></i>
+                        </div>
+                        <div class="text-xl font-num font-bold text-[#2C2A27] mt-1 tracking-wide truncate">
+                            {{ expenseDisplayMode === 'TWD' ? 'NT$ ' + Math.round(dailyAverageTWD).toLocaleString() : getCurrencySymbol(activeTripMeta.localCurrency) + ' ' + Math.round(dailyAverageLocal).toLocaleString() }}
+                        </div>
+                        <div class="text-[10px] font-semibold text-[#8C8477] mt-0.5 truncate">
+                            匯率 1 {{ activeTripMeta.localCurrency }} = {{ activeTripMeta.exchangeRate }} 台幣
+                        </div>
                     </div>
                 </div>
 
-                <div v-show="expenses.length > 0" class="app-card p-4 flex justify-center">
-                    <div class="w-52 h-52 relative"><canvas id="expenseChart"></canvas></div>
-                </div>
-
-                <div class="app-card p-4 space-y-3 border-t-4" :class="editingExpId ? 'border-t-[#6B8E9B]' : 'border-t-[#C87D55]'">
-                    <div class="flex gap-2">
-                        <input type="date" v-model="newExp.date" class="w-[44%] px-2.5 py-2 text-xs font-bold">
-                        <select v-model="newExp.category" class="flex-1 px-2.5 py-2 text-xs font-bold">
-                            <option v-for="c in expenseCategories" :value="c">{{ c }}</option>
-                        </select>
-                    </div>
-                    <div class="flex gap-2">
-                        <input v-model.number="newExp.amount" type="number" inputmode="decimal" class="flex-1 px-3 py-2 text-lg font-num font-semibold text-center text-[#2F4538]" placeholder="輸入金額">
-                        <select v-model="newExp.currency" class="w-24 px-2 py-2 text-xs font-bold text-center bg-[#EFEAE0]">
-                            <option :value="activeTripMeta.localCurrency">{{ activeTripMeta.localCurrency }}</option>
-                            <option v-if="activeTripMeta.localCurrency !== 'TWD'" value="TWD">TWD</option>
-                            <option v-for="c in extraCurrencies" :value="c">{{ c }}</option>
-                        </select>
-                    </div>
-                    <input v-model="newExp.note" type="text" class="w-full px-3 py-2 text-xs font-semibold" placeholder="消費項目備註 (例：拉麵、交通卡儲值)...">
-                    <div class="flex gap-2">
-                        <button @click="saveExpense" class="flex-1 py-2.5 bg-[#2F4538] text-[#F7F4EE] rounded-xl text-sm font-bold shadow-sm">
-                            {{ editingExpId ? '更新紀錄' : '+ 新增消費' }}
+                <!-- 明細 / 統計 / 搜尋 切換列 -->
+                <div class="flex items-center gap-2">
+                    <div class="flex-1 bg-[#EAE4D7]/80 p-1 rounded-2xl grid grid-cols-2 gap-1">
+                        <button @click="switchExpenseSubTab('entries')" class="py-1.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition"
+                            :class="expenseSubTab === 'entries' ? 'bg-[#FFFDF9] text-[#2F4538] shadow-sm' : 'text-[#7D766B]'">
+                            <i data-lucide="list" class="w-3.5 h-3.5"></i> 消費明細
                         </button>
-                        <button v-if="editingExpId" @click="cancelEditExp" class="px-4 py-2.5 bg-[#EFEAE0] text-[#5F584D] rounded-xl text-xs font-bold">取消</button>
+                        <button @click="switchExpenseSubTab('stats')" class="py-1.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition"
+                            :class="expenseSubTab === 'stats' ? 'bg-[#FFFDF9] text-[#2F4538] shadow-sm' : 'text-[#7D766B]'">
+                            <i data-lucide="pie-chart" class="w-3.5 h-3.5"></i> 圖表統計
+                        </button>
                     </div>
+                    <button v-if="expenseSubTab === 'entries'" @click="showExpSearch = !showExpSearch; if(!showExpSearch) expSearchQuery=''" class="w-10 h-9 rounded-2xl bg-[#FFFDF9] border border-[#E6E0D4] flex items-center justify-center text-[#5F584D]" :class="{'border-[#2F4538] text-[#2F4538]': showExpSearch}">
+                        <i data-lucide="search" class="w-4 h-4"></i>
+                    </button>
                 </div>
 
-                <div class="space-y-3">
-                    <div v-for="(group, date) in groupedExpenses" :key="date" class="app-card p-4">
-                        <div class="flex justify-between items-center pb-2 mb-2 border-b border-[#F2EDE3]">
-                            <span class="text-xs font-num font-semibold text-[#8C8477]">{{ date }}</span>
-                            <span class="text-xs font-num font-semibold text-[#2F4538]">
-                                {{ expenseDisplayMode === 'TWD' ? 'NT$ ' + Math.round(group.totalTWD).toLocaleString() : activeTripMeta.localCurrency + ' ' + Math.round(group.totalLocal).toLocaleString() }}
+                <!-- 搜尋欄 -->
+                <div v-if="showExpSearch && expenseSubTab === 'entries'" class="relative">
+                    <input v-model="expSearchQuery" class="w-full pl-9 pr-8 py-2 text-xs font-bold bg-[#FFFDF9]" placeholder="搜尋項目名稱、分類或付款方式...">
+                    <i data-lucide="search" class="w-3.5 h-3.5 text-[#8C8477] absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <button v-if="expSearchQuery" @click="expSearchQuery=''" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8C8477] text-xs">✕</button>
+                </div>
+
+                <!-- ====== 子分頁 A: 消費明細 (Entries) ====== -->
+                <div v-if="expenseSubTab === 'entries'" class="space-y-3">
+                    <div v-if="Object.keys(groupedExpenses).length === 0" class="app-card p-10 text-center border-dashed">
+                        <div class="w-12 h-12 rounded-full bg-[#EFEAE0] text-[#8C8477] flex items-center justify-center mx-auto mb-2.5">
+                            <i data-lucide="wallet" class="w-6 h-6"></i>
+                        </div>
+                        <p class="text-sm font-serif-title font-bold text-[#5F584D]">尚無記帳紀錄</p>
+                        <p class="text-xs text-[#8C8477] mt-1">點擊右下角「＋」快速記下一筆消費</p>
+                    </div>
+
+                    <div v-for="(group, date) in groupedExpenses" :key="date" class="space-y-1.5">
+                        <!-- 日期與當日小計標題列 (TravelSpend 風格) -->
+                        <div class="flex items-center justify-between px-1.5 pt-1">
+                            <span class="text-xs font-bold text-[#7D766B]">{{ formatExpenseDateHeading(date) }}</span>
+                            <span class="text-xs font-num font-bold text-[#5F584D]">
+                                {{ expenseDisplayMode === 'TWD' ? 'NT$ ' + Math.round(group.totalTWD).toLocaleString() : getCurrencySymbol(activeTripMeta.localCurrency) + ' ' + Math.round(group.totalLocal).toLocaleString() }}
                             </span>
                         </div>
-                        <div class="space-y-2.5">
-                            <div v-for="item in group.items" :key="item.id" class="flex items-center justify-between gap-2">
-                                <div class="flex items-center gap-2.5 min-w-0 flex-1">
-                                    <span class="w-2.5 h-2.5 rounded-full shrink-0" :style="{ backgroundColor: expColors[item.category] || '#8C8477' }"></span>
-                                    <div class="min-w-0">
-                                        <div class="text-xs font-bold text-[#2C2A27] truncate">{{ item.note || item.category }}</div>
-                                        <div class="text-[10px] font-semibold text-[#8C8477]">{{ item.category }}</div>
+
+                        <!-- 當日明細卡片 -->
+                        <div class="app-card divide-y divide-[#F2EDE3] overflow-hidden">
+                            <div v-for="item in group.items" :key="item.id" @click="openEditExpenseModal(item)" class="px-3.5 py-3 flex items-center justify-between gap-3 cursor-pointer active:bg-[#F8F5EF] transition">
+                                <!-- 左：圓形彩色分類圖示 -->
+                                <div class="w-9 h-9 rounded-full flex items-center justify-center text-white shrink-0 shadow-sm" :style="{ backgroundColor: getExpCatMeta(item.category).color }">
+                                    <i :data-lucide="getExpCatMeta(item.category).icon" class="w-4 h-4"></i>
+                                </div>
+                                <!-- 中：標題與 分類·付款方式 -->
+                                <div class="min-w-0 flex-1">
+                                    <div class="text-[14px] font-bold text-[#2C2A27] truncate">{{ parseExpNote(item.note).title || item.category }}</div>
+                                    <div class="text-[11px] font-semibold text-[#8C8477] truncate mt-0.5">
+                                        {{ item.category }} · {{ parseExpNote(item.note).payment }}
                                     </div>
                                 </div>
-                                <div class="flex items-center gap-2 shrink-0">
-                                    <div class="text-right">
-                                        <div class="text-sm font-num font-semibold text-[#2C2A27]">
-                                            {{ formatExpensePrimary(item) }}
-                                        </div>
-                                        <div class="text-[10px] font-semibold text-[#8C8477]">
-                                            {{ formatExpenseSecondary(item) }}
-                                        </div>
+                                <!-- 右：主貨幣大字 + 原幣小字 -->
+                                <div class="text-right shrink-0">
+                                    <div class="text-[15px] font-num font-bold text-[#2C2A27] leading-tight">
+                                        {{ formatExpensePrimary(item) }}
                                     </div>
-                                    <button @click="editExpense(item)" class="p-1 text-[#C4BCB0] hover:text-[#6B8E9B]"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-                                    <button @click="removeExpense(item.id)" class="p-1 text-[#C4BCB0] hover:text-[#B85C4F]"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                                    <div class="text-[11px] font-num font-semibold text-[#8C8477] mt-0.5">
+                                        {{ formatExpenseSecondary(item) }}
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
+
+                <!-- ====== 子分頁 B: 圖表統計 (Stats) ====== -->
+                <div v-else class="space-y-3.5">
+                    <div v-if="expenses.length === 0" class="app-card p-10 text-center border-dashed">
+                        <p class="text-sm font-serif-title font-bold text-[#5F584D]">記下第一筆花費後即可查看統計圖表</p>
+                    </div>
+                    <template v-else>
+                        <!-- 甜甜圈圖表卡片 -->
+                        <div class="app-card p-5 flex flex-col items-center">
+                            <div class="w-56 h-56 relative">
+                                <canvas id="expenseChart"></canvas>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                                    <span class="text-[10px] font-bold text-[#8C8477]">{{ expenseDisplayMode === 'TWD' ? '台幣總計' : activeTripMeta.localCurrency + ' 總計' }}</span>
+                                    <span class="text-lg font-num font-bold text-[#2C2A27]">
+                                        {{ expenseDisplayMode === 'TWD' ? 'NT$ ' + Math.round(totalExpenseTWD).toLocaleString() : getCurrencySymbol(activeTripMeta.localCurrency) + ' ' + Math.round(totalExpenseLocal).toLocaleString() }}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 依金額排序的分類明細 (參考 TravelSpend 截圖) -->
+                        <div class="app-card divide-y divide-[#F2EDE3] overflow-hidden">
+                            <div v-for="stat in expenseCategoryStats" :key="stat.category" class="px-4 py-3 flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-full flex items-center justify-center text-white shrink-0" :style="{ backgroundColor: stat.color }">
+                                    <i :data-lucide="stat.icon" class="w-4 h-4"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm font-bold text-[#2C2A27]">{{ stat.category }}</span>
+                                        <span class="text-sm font-num font-bold text-[#2C2A27]">
+                                            {{ expenseDisplayMode === 'TWD' ? 'NT$ ' + Math.round(stat.totalTWD).toLocaleString() : getCurrencySymbol(activeTripMeta.localCurrency) + ' ' + Math.round(stat.totalLocal).toLocaleString() }}
+                                        </span>
+                                    </div>
+                                    <div class="flex items-center gap-2 mt-1.5">
+                                        <div class="flex-1 h-1.5 bg-[#EFEAE0] rounded-full overflow-hidden">
+                                            <div class="h-full rounded-full" :style="{ width: stat.pct + '%', backgroundColor: stat.color }"></div>
+                                        </div>
+                                        <span class="text-[11px] font-num font-bold text-[#8C8477] w-10 text-right">{{ stat.pct.toFixed(1) }}%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- 浮動新增消費「＋」按鈕 (TravelSpend 風格) -->
+                <button @click="openNewExpenseFlow" class="fixed bottom-6 right-5 z-[80] w-14 h-14 rounded-full bg-[#C87D55] hover:bg-[#B56B45] text-white shadow-xl shadow-[#C87D55]/35 flex items-center justify-center active:scale-90 transition">
+                    <i data-lucide="plus" class="w-7 h-7"></i>
+                </button>
             </section>
 
             <!-- ==================== TAB 5: 待購清單 ==================== -->
@@ -652,6 +852,226 @@
                 </div>
             </section>
         </main>
+    </div>
+
+    <!-- ==================== 彈跳視窗：新增/編輯航班 ==================== -->
+    <div v-if="showFlightModal" class="fixed inset-0 z-[200] bg-[#1F2622]/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-3" @click.self="showFlightModal = false">
+        <div class="bg-[#FFFDF9] w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-3 border border-[#E6E0D4] max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-serif-title font-bold text-[#2C2A27]">{{ flightForm.isNew ? '新增航班' : '編輯航班資訊' }}</h3>
+                <button v-if="!flightForm.isNew" @click="deleteFlightFromModal" class="text-xs font-bold text-[#B85C4F] bg-[#FAF0EE] px-2.5 py-1 rounded-lg">刪除航班</button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+                <div>
+                    <label class="block text-[11px] font-bold text-[#7D766B] mb-1">航段方向</label>
+                    <select v-model="flightForm.direction" class="w-full px-3 py-2 text-xs font-bold">
+                        <option value="去程">去程</option>
+                        <option value="回程">回程</option>
+                        <option value="轉機">轉機</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-[#7D766B] mb-1">訂位代號 (REF)</label>
+                    <input v-model="flightForm.bookingRef" class="w-full px-3 py-2 text-xs font-num font-bold uppercase" placeholder="例：EGIN55">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-[11px] font-bold text-[#7D766B] mb-1">航空公司與班號</label>
+                <input v-model="flightForm.flightNo" class="w-full px-3 py-2 text-xs font-bold" placeholder="例：星宇航空 JX771">
+            </div>
+
+            <div class="bg-[#F8F5EF] p-3 rounded-2xl space-y-2 border border-[#E6E0D4]">
+                <div class="text-[11px] font-bold text-[#2F4538]">出發資訊</div>
+                <div class="grid grid-cols-3 gap-2">
+                    <input v-model="flightForm.depAirport" @input="updateFlightTZ(flightForm, 'dep')" class="px-2.5 py-1.5 text-sm font-num font-bold uppercase bg-white" placeholder="TPE">
+                    <input v-model="flightForm.depTerminal" class="px-2.5 py-1.5 text-xs font-bold bg-white" placeholder="航廈 T2">
+                    <select v-model="flightForm.depTz" class="px-2 py-1.5 text-xs font-bold bg-white">
+                        <option v-for="o in tzOffsets" :value="o">UTC{{ o >= 0 ? '+' + o : o }}</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="date" v-model="flightForm.depDate" @change="if(!flightForm.arrDate) flightForm.arrDate = flightForm.depDate" class="px-2.5 py-1.5 text-xs font-bold bg-white">
+                    <input type="time" v-model="flightForm.depTime" class="px-2.5 py-1.5 text-sm font-num font-bold bg-white">
+                </div>
+            </div>
+
+            <div class="bg-[#F8F5EF] p-3 rounded-2xl space-y-2 border border-[#E6E0D4]">
+                <div class="text-[11px] font-bold text-[#C87D55]">抵達資訊</div>
+                <div class="grid grid-cols-3 gap-2">
+                    <input v-model="flightForm.arrAirport" @input="updateFlightTZ(flightForm, 'arr')" class="px-2.5 py-1.5 text-sm font-num font-bold uppercase bg-white" placeholder="SIN">
+                    <input v-model="flightForm.arrTerminal" class="px-2.5 py-1.5 text-xs font-bold bg-white" placeholder="航廈 T2">
+                    <select v-model="flightForm.arrTz" class="px-2 py-1.5 text-xs font-bold bg-white">
+                        <option v-for="o in tzOffsets" :value="o">UTC{{ o >= 0 ? '+' + o : o }}</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="date" v-model="flightForm.arrDate" class="px-2.5 py-1.5 text-xs font-bold bg-white">
+                    <input type="time" v-model="flightForm.arrTime" class="px-2.5 py-1.5 text-sm font-num font-bold bg-white">
+                </div>
+            </div>
+
+            <div class="flex gap-2 pt-1">
+                <button @click="showFlightModal = false" class="w-1/3 py-2.5 bg-[#EFEAE0] text-[#5F584D] rounded-xl font-bold text-xs">取消</button>
+                <button @click="saveFlightFromModal" class="flex-1 py-2.5 bg-[#2F4538] text-[#F7F4EE] rounded-xl font-bold text-sm shadow-sm">儲存航班</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 彈跳視窗：新增/編輯住宿 ==================== -->
+    <div v-if="showHotelModal" class="fixed inset-0 z-[200] bg-[#1F2622]/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-3" @click.self="showHotelModal = false">
+        <div class="bg-[#FFFDF9] w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-3 border border-[#E6E0D4]">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-serif-title font-bold text-[#2C2A27]">{{ hotelForm.isNew ? '新增住宿' : '編輯住宿資訊' }}</h3>
+                <button v-if="!hotelForm.isNew" @click="deleteHotelFromModal" class="text-xs font-bold text-[#B85C4F] bg-[#FAF0EE] px-2.5 py-1 rounded-lg">刪除住宿</button>
+            </div>
+            <div>
+                <label class="block text-[11px] font-bold text-[#7D766B] mb-1">飯店 / 民宿名稱</label>
+                <input v-model="hotelForm.name" class="w-full px-3 py-2 text-sm font-bold" placeholder="例：史丹福瑞士酒店">
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+                <div>
+                    <label class="block text-[11px] font-bold text-[#7D766B] mb-1">入住 Check-in</label>
+                    <input type="date" v-model="hotelForm.checkIn" class="w-full px-3 py-2 text-xs font-bold">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-[#7D766B] mb-1">退房 Check-out</label>
+                    <input type="date" v-model="hotelForm.checkOut" class="w-full px-3 py-2 text-xs font-bold">
+                </div>
+            </div>
+            <div>
+                <label class="block text-[11px] font-bold text-[#7D766B] mb-1">地址或地圖地標</label>
+                <input v-model="hotelForm.address" class="w-full px-3 py-2 text-xs font-semibold" placeholder="輸入地址或英文飯店名">
+            </div>
+            <div>
+                <label class="block text-[11px] font-bold text-[#7D766B] mb-1">訂房代號與備註</label>
+                <input v-model="hotelForm.notes" class="w-full px-3 py-2 text-xs font-medium" placeholder="例：訂房代號 PWCLBGRT、可先寄放行李">
+            </div>
+            <div class="flex gap-2 pt-1">
+                <button @click="showHotelModal = false" class="w-1/3 py-2.5 bg-[#EFEAE0] text-[#5F584D] rounded-xl font-bold text-xs">取消</button>
+                <button @click="saveHotelFromModal" class="flex-1 py-2.5 bg-[#2F4538] text-[#F7F4EE] rounded-xl font-bold text-sm shadow-sm">儲存住宿</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 彈跳視窗：記帳步驟 1 — 12宮格分類挑選 (TravelSpend 風格) ==================== -->
+    <div v-if="showExpCatPicker" class="fixed inset-0 z-[210] bg-[#1F2622]/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-3" @click.self="showExpCatPicker = false">
+        <div class="bg-[#F5F2EB] w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-4 border border-[#E6E0D4]">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-serif-title font-bold text-[#2C2A27]">選擇消費分類</h3>
+                <button @click="showExpCatPicker = false" class="w-8 h-8 rounded-full bg-[#FFFDF9] border border-[#E6E0D4] flex items-center justify-center text-[#7D766B]">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5">
+                <button v-for="c in expCategoryCatalog" :key="c.name" @click="selectExpCategory(c.name)"
+                    class="bg-[#FFFDF9] hover:border-[#2F4538] border border-[#E6E0D4] rounded-2xl py-3 px-2 flex flex-col items-center justify-center gap-1.5 active:scale-95 transition shadow-sm">
+                    <div class="w-9 h-9 rounded-full flex items-center justify-center text-white" :style="{ backgroundColor: c.color }">
+                        <i :data-lucide="c.icon" class="w-4 h-4"></i>
+                    </div>
+                    <span class="text-xs font-bold text-[#2C2A27]">{{ c.name }}</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 彈跳視窗：記帳步驟 2 — 計算機記帳輸入 (TravelSpend 風格) ==================== -->
+    <div v-if="showExpenseModal" class="fixed inset-0 z-[210] bg-[#1F2622]/60 backdrop-blur-sm flex items-end justify-center" @click.self="showExpenseModal = false">
+        <div class="bg-[#F5F2EB] w-full max-w-md rounded-t-[28px] shadow-2xl overflow-hidden border-t border-[#E6E0D4]">
+            <!-- 頂部金額與確認列 -->
+            <div class="bg-[#E5ECE7] px-4 pt-4 pb-3.5">
+                <div class="flex items-center justify-between mb-3">
+                    <button @click="showExpenseModal = false" class="w-9 h-9 rounded-full bg-[#FFFDF9] border border-[#D4DFD8] flex items-center justify-center text-[#4A453E]">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                    <button v-if="editingExpId" @click="deleteExpenseFromModal" class="px-3 py-1.5 rounded-full bg-[#FAF0EE] text-[#B85C4F] text-xs font-bold">
+                        刪除此筆
+                    </button>
+                    <button @click="confirmSaveExpense" class="w-10 h-10 rounded-full bg-[#2F4538] text-[#FFFDF9] flex items-center justify-center shadow-md active:scale-95 transition">
+                        <i data-lucide="check" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between gap-3">
+                    <!-- 點擊圖示可切換分類 -->
+                    <button @click="showExpCatPicker = true; refreshIcons()" class="flex items-center gap-2 shrink-0 active:scale-95 transition">
+                        <div class="w-11 h-11 rounded-full flex items-center justify-center text-white shadow-sm" :style="{ backgroundColor: getExpCatMeta(newExp.category).color }">
+                            <i :data-lucide="getExpCatMeta(newExp.category).icon" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-xs font-bold text-[#2F4538] bg-[#FFFDF9]/80 px-2 py-1 rounded-lg">{{ newExp.category }}</span>
+                    </button>
+
+                    <!-- 右側計算機大金額與幣別切換 -->
+                    <div class="flex items-center gap-2 min-w-0 flex-1 justify-end">
+                        <div class="text-right min-w-0">
+                            <div class="text-3xl font-num font-bold text-[#2F4538] leading-none truncate">
+                                {{ calcDisplay || '0' }}
+                            </div>
+                            <div v-if="calcHasOperator" class="text-[11px] font-num font-bold text-[#5F7D6A] mt-0.5">
+                                = {{ calcPreviewValue.toLocaleString() }}
+                            </div>
+                        </div>
+                        <select v-model="newExp.currency" class="bg-[#2F4538] text-[#FFFDF9] border-none px-2.5 py-2 rounded-xl text-xs font-bold text-center shrink-0">
+                            <option :value="activeTripMeta.localCurrency" class="text-[#2C2A27]">{{ activeTripMeta.localCurrency }}</option>
+                            <option v-if="activeTripMeta.localCurrency !== 'TWD'" value="TWD" class="text-[#2C2A27]">TWD</option>
+                            <option v-for="c in extraCurrencies" :value="c" class="text-[#2C2A27]">{{ c }}</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 中間項目資訊卡片 -->
+            <div class="px-4 py-3 space-y-2.5">
+                <div class="bg-[#FFFDF9] rounded-2xl px-3.5 py-2.5 border border-[#E6E0D4] flex items-center gap-2.5">
+                    <i data-lucide="pencil" class="w-4 h-4 text-[#5F7D6A] shrink-0"></i>
+                    <input v-model="newExp.note" class="flex-1 bg-transparent border-none p-0 text-sm font-bold focus:ring-0" placeholder="項目名稱或備註 (例：蘋果派、Jo Malone)...">
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <div class="bg-[#FFFDF9] rounded-2xl px-3 py-2 border border-[#E6E0D4] flex items-center gap-2">
+                        <i data-lucide="calendar" class="w-4 h-4 text-[#C87D55] shrink-0"></i>
+                        <input type="date" v-model="newExp.date" class="flex-1 bg-transparent border-none p-0 text-xs font-bold focus:ring-0">
+                    </div>
+
+                    <div class="bg-[#FFFDF9] rounded-2xl px-3 py-2 border border-[#E6E0D4] flex items-center gap-2">
+                        <i data-lucide="credit-card" class="w-4 h-4 text-[#5F7D6A] shrink-0"></i>
+                        <select v-model="newExp.payment" class="flex-1 bg-transparent border-none p-0 text-xs font-bold focus:ring-0">
+                            <option value="信用卡">信用卡</option>
+                            <option value="現金">現金</option>
+                            <option value="電子支付">電子支付</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 底部計算機數字鍵盤 -->
+            <div class="bg-[#FFFDF9] px-3 pt-2.5 pb-6 border-t border-[#E6E0D4]">
+                <div class="grid grid-cols-4 gap-2">
+                    <button @click="pressCalc('1')" class="calc-key bg-[#F5F2EB] text-[#2C2A27]">1</button>
+                    <button @click="pressCalc('2')" class="calc-key bg-[#F5F2EB] text-[#2C2A27]">2</button>
+                    <button @click="pressCalc('3')" class="calc-key bg-[#F5F2EB] text-[#2C2A27]">3</button>
+                    <button @click="pressCalc('÷')" class="calc-key bg-[#EAE4D7] text-[#2F4538]">÷</button>
+
+                    <button @click="pressCalc('4')" class="calc-key bg-[#F5F2EB] text-[#2C2A27]">4</button>
+                    <button @click="pressCalc('5')" class="calc-key bg-[#F5F2EB] text-[#2C2A27]">5</button>
+                    <button @click="pressCalc('6')" class="calc-key bg-[#F5F2EB] text-[#2C2A27]">6</button>
+                    <button @click="pressCalc('×')" class="calc-key bg-[#EAE4D7] text-[#2F4538]">×</button>
+
+                    <button @click="pressCalc('7')" class="calc-key bg-[#F5F2EB] text-[#2C2A27]">7</button>
+                    <button @click="pressCalc('8')" class="calc-key bg-[#F5F2EB] text-[#2C2A27]">8</button>
+                    <button @click="pressCalc('9')" class="calc-key bg-[#F5F2EB] text-[#2C2A27]">9</button>
+                    <button @click="pressCalc('-')" class="calc-key bg-[#EAE4D7] text-[#2F4538]">−</button>
+
+                    <button @click="pressCalc('.')" class="calc-key bg-[#F5F2EB] text-[#2C2A27]">.</button>
+                    <button @click="pressCalc('0')" class="calc-key bg-[#F5F2EB] text-[#2C2A27]">0</button>
+                    <button @click="pressCalc('DEL')" class="calc-key bg-[#F5F2EB] text-[#B85C4F]">
+                        <i data-lucide="delete" class="w-5 h-5"></i>
+                    </button>
+                    <button @click="pressCalc('+')" class="calc-key bg-[#EAE4D7] text-[#2F4538]">+</button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- ==================== 彈跳視窗：建立新行程 ==================== -->
@@ -805,7 +1225,6 @@ createApp({
         const defaultRates = { JPY: 0.21, KRW: 0.024, HKD: 4.15, SGD: 24.2, USD: 32.0, EUR: 34.5, THB: 0.92, TWD: 1 };
         const defaultPackCats = ['證件票券', '衣物穿搭', '電器網卡', '常備藥品'];
         const defaultShopCats = ['藥妝保養', '伴手禮零食', '服飾精品', '代購物品'];
-        const defaultExpCats = ['餐飲', '交通', '住宿', '購物', '門票活動'];
         const newTripForm = ref({ name: '', startDate: '', endDate: '', localCurrency: 'JPY', exchangeRate: 0.21 });
 
         const currentTab = ref('overview');
@@ -817,12 +1236,61 @@ createApp({
             { id: 'shopping', icon: 'shopping-bag', name: '待購' }
         ];
 
+        // 封面插畫主題管理
+        const coverThemes = ['night', 'beach', 'mountain', 'city'];
+        const currentCoverTheme = ref('night');
+
+        const detectDefaultCoverTheme = (name = '') => {
+            const s = name.toLowerCase();
+            if (/okinawa|沖繩|墾丁|澎湖|海島|峇里|關島|夏威夷/.test(s)) return 'beach';
+            if (/singapore|新加坡|seoul|首爾|hong kong|香港|台北/.test(s)) return 'city';
+            if (/japan|日本|福岡|東京|大阪|京都|北海道/.test(s)) return 'night';
+            return 'mountain';
+        };
+
+        const cycleCoverTheme = () => {
+            const idx = coverThemes.indexOf(currentCoverTheme.value);
+            const next = coverThemes[(idx + 1) % coverThemes.length];
+            currentCoverTheme.value = next;
+            if (activeTripId.value) localStorage.setItem(`TP_COVER_${activeTripId.value}`, next);
+        };
+
+        // 機場城市與時區名稱對照表
+        const airportCityMap = {
+            TPE: '桃園', TSA: '松山', RMQ: '台中', KHH: '高雄',
+            NRT: '成田', HND: '羽田', KIX: '關西', FUK: '福岡', OKA: '沖繩', CTS: '札幌', NGO: '名古屋',
+            ICN: '仁川', GMP: '金浦', PUS: '釜山', CJU: '濟州',
+            SIN: '新加坡', HKG: '香港', MFM: '澳門', BKK: '曼谷', DMK: '廊曼', CNX: '清邁',
+            KUL: '吉隆坡', SGN: '胡志明', HAN: '河內', LAX: '洛杉磯', SFO: '舊金山', JFK: '紐約', LHR: '倫敦', CDG: '巴黎'
+        };
+        const airportCountryMap = {
+            TPE: '台灣', TSA: '台灣', RMQ: '台灣', KHH: '台灣',
+            NRT: '日本', HND: '日本', KIX: '日本', FUK: '日本', OKA: '日本', CTS: '日本', NGO: '日本',
+            ICN: '韓國', GMP: '韓國', PUS: '韓國', CJU: '韓國',
+            SIN: '新加坡', HKG: '香港', MFM: '澳門', BKK: '泰國', DMK: '泰國', CNX: '泰國',
+            KUL: '馬來西亞', SGN: '越南', HAN: '越南'
+        };
+        const tzMap = { 'TPE':8, 'TSA':8, 'RMQ':8, 'KHH':8, 'NRT':9, 'HND':9, 'KIX':9, 'FUK':9, 'OKA':9, 'CTS':9, 'NGO':9, 'ICN':9, 'GMP':9, 'PUS':9, 'CJU':9, 'HKG':8, 'MFM':8, 'SIN':8, 'KUL':8, 'BKK':7, 'DMK':7, 'SGN':7, 'HAN':7, 'JFK':-5, 'LAX':-8, 'SFO':-8 };
+
+        const getAirportCity = (code) => airportCityMap[(code || '').trim().toUpperCase()] || '';
+        const getTzShortName = (code, tz) => {
+            const c = airportCountryMap[(code || '').trim().toUpperCase()];
+            if (c) return c;
+            return 'UTC' + (Number(tz) >= 0 ? '+' + tz : tz);
+        };
+
         const flights = ref([]);
         const hotels = ref([]);
         const itinerary = ref([]);
         const packItems = ref([]);
         const expenses = ref([]);
         const shoppingItems = ref([]);
+
+        // 航班與住宿編輯 Modal
+        const showFlightModal = ref(false);
+        const flightForm = ref({ isNew: true });
+        const showHotelModal = ref(false);
+        const hotelForm = ref({ isNew: true });
 
         const totalDays = ref(5);
         const selectedDay = ref(1);
@@ -838,17 +1306,47 @@ createApp({
         const isEditingShopCats = ref(false);
         const newItem = ref({ name: '', cat: '藥妝保養', image: null });
 
-        const expenseCategories = ref([...defaultExpCats]);
-        const expColors = { '餐飲': '#C87D55', '交通': '#6B8E9B', '住宿': '#2F4538', '購物': '#B5838D', '門票活動': '#D4A373', '活動': '#D4A373' };
-        const expenseDisplayMode = ref('TWD');
-        const newExp = ref({ date: '', category: '餐飲', amount: null, currency: 'JPY', note: '' });
-        const editingExpId = ref(null);
+        // TravelSpend 風格記帳設定
+        const expCategoryCatalog = [
+            { name: '餐飲', icon: 'utensils', color: '#0F9D8A' },
+            { name: '購物', icon: 'shopping-bag', color: '#16A34A' },
+            { name: '交通', icon: 'bus', color: '#EA580C' },
+            { name: '住宿', icon: 'bed-double', color: '#DC2626' },
+            { name: '機票', icon: 'plane', color: '#2563EB' },
+            { name: '超市點心', icon: 'shopping-cart', color: '#0284C7' },
+            { name: '活動門票', icon: 'ticket', color: '#E11D48' },
+            { name: '咖啡', icon: 'coffee', color: '#78350F' },
+            { name: '飲品', icon: 'cup-soda', color: '#7C3AED' },
+            { name: '觀光', icon: 'landmark', color: '#65A30D' },
+            { name: '娛樂', icon: 'clapperboard', color: '#D97706' },
+            { name: '雜支', icon: 'tag', color: '#64748B' }
+        ];
+        const getExpCatMeta = (catName) => {
+            const exact = expCategoryCatalog.find(c => c.name === catName);
+            if (exact) return exact;
+            if (catName === '門票活動' || catName === '活動') return expCategoryCatalog[6];
+            return { name: catName || '雜支', icon: 'tag', color: '#64748B' };
+        };
 
-        const tzMap = { 'TPE':8, 'RMQ':8, 'KHH':8, 'NRT':9, 'HND':9, 'KIX':9, 'FUK':9, 'OKA':9, 'ICN':9, 'GMP':9, 'PUS':9, 'HKG':8, 'SIN':8, 'BKK':7, 'JFK':-5, 'LAX':-8 };
+        const expenseDisplayMode = ref('TWD');
+        const expenseSubTab = ref('entries'); // 'entries' | 'stats'
+        const showExpSearch = ref(false);
+        const expSearchQuery = ref('');
+        const showExpCatPicker = ref(false);
+        const showExpenseModal = ref(false);
+        const editingExpId = ref(null);
+        const newExp = ref({ date: '', category: '餐飲', amount: 0, currency: 'JPY', note: '', payment: '信用卡' });
+        const calcDisplay = ref('0');
+
         const hours = Array.from({ length: 24 }, (_, i) => i.toString().padStart(2, '0'));
         const minutes = Array.from({ length: 12 }, (_, i) => (i * 5).toString().padStart(2, '0'));
         const tzOffsets = Array.from({ length: 27 }, (_, i) => i - 12);
         const extraCurrencies = computed(() => ['JPY', 'KRW', 'HKD', 'SGD', 'USD', 'EUR'].filter(c => c !== activeTripMeta.value.localCurrency));
+
+        const getCurrencySymbol = (curr) => {
+            const map = { TWD: 'NT$', JPY: '¥', KRW: '₩', HKD: 'HK$', SGD: 'S$', USD: 'US$', EUR: '€', THB: '฿' };
+            return map[curr] || curr;
+        };
 
         const refreshIcons = () => nextTick(() => { if (window.lucide) window.lucide.createIcons(); });
         const toggleMenu = (id) => { activeMenuId.value = activeMenuId.value === id ? null : id; refreshIcons(); };
@@ -860,6 +1358,119 @@ createApp({
             return Array.from(set);
         };
 
+        // 日期格式化小工具
+        const formatShortDate = (dateStr) => {
+            if (!dateStr) return '未定';
+            const d = new Date(dateStr);
+            if (isNaN(d.getTime())) return dateStr;
+            const w = ['日', '一', '二', '三', '四', '五', '六'][d.getDay()];
+            return `${d.getMonth() + 1}/${d.getDate()} (${w})`;
+        };
+
+        const formatRangeShort = (s, e) => {
+            if (!s && !e) return '尚未設定日期';
+            return `${s || ''} — ${e || ''}`;
+        };
+
+        const formatFlightDateChip = (dateStr) => {
+            if (!dateStr) return '選擇日期';
+            const d = new Date(dateStr);
+            if (isNaN(d.getTime())) return dateStr;
+            const w = ['日', '一', '二', '三', '四', '五', '六'][d.getDay()];
+            return `${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')} (${w})`;
+        };
+
+        const formatExpenseDateHeading = (dateStr) => {
+            if (!dateStr || dateStr === '未指定日期') return '未指定日期';
+            const d = new Date(dateStr);
+            if (isNaN(d.getTime())) return dateStr;
+            const w = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'][d.getDay()];
+            return `${d.getMonth() + 1}月${d.getDate()}日 · ${w}`;
+        };
+
+        const calcNights = (checkIn, checkOut) => {
+            if (!checkIn || !checkOut) return 0;
+            const diff = Math.round((new Date(checkOut) - new Date(checkIn)) / 86400000);
+            return diff > 0 ? diff : 0;
+        };
+
+        // 付款方式編碼/解析（相容原本 Google Sheets 7 欄結構）
+        const parseExpNote = (rawNote = '') => {
+            const str = String(rawNote || '');
+            if (str.includes('｜')) {
+                const parts = str.split('｜');
+                const pay = parts.pop().trim();
+                if (['信用卡', '現金', '電子支付'].includes(pay)) {
+                    return { title: parts.join('｜').trim(), payment: pay };
+                }
+            }
+            return { title: str.trim(), payment: '信用卡' };
+        };
+
+        const encodeExpNote = (title, payment) => {
+            const t = (title || '').trim();
+            const p = payment || '信用卡';
+            return t ? `${t}｜${p}` : `｜${p}`;
+        };
+
+        // 安全計算機運算函式
+        const evalCalcExpr = (expr) => {
+            const cleaned = String(expr || '').replace(/×/g, '*').replace(/÷/g, '/').replace(/[^0-9.+\-*/]/g, '');
+            const trimmed = cleaned.replace(/[+\-*/.]+$/, '');
+            if (!trimmed) return 0;
+            const tokens = trimmed.match(/(\d+\.?\d*|[+\-*/])/g);
+            if (!tokens || tokens.length === 0) return 0;
+
+            const stack = [];
+            let i = 0;
+            let num = parseFloat(tokens[0]);
+            if (isNaN(num)) return 0;
+            stack.push(num);
+            i = 1;
+
+            while (i < tokens.length) {
+                const op = tokens[i];
+                const next = parseFloat(tokens[i + 1]);
+                if (isNaN(next)) break;
+                if (op === '*') stack[stack.length - 1] *= next;
+                else if (op === '/') stack[stack.length - 1] = next !== 0 ? stack[stack.length - 1] / next : stack[stack.length - 1];
+                else if (op === '+') stack.push(next);
+                else if (op === '-') stack.push(-next);
+                i += 2;
+            }
+            const sum = stack.reduce((a, b) => a + b, 0);
+            return Math.max(0, Math.round(sum * 100) / 100);
+        };
+
+        const calcHasOperator = computed(() => /[+\-×÷]/.test(calcDisplay.value));
+        const calcPreviewValue = computed(() => evalCalcExpr(calcDisplay.value));
+
+        const pressCalc = (key) => {
+            if (key === 'DEL') {
+                calcDisplay.value = calcDisplay.value.length > 1 ? calcDisplay.value.slice(0, -1) : '0';
+                return;
+            }
+            const isOp = ['+', '-', '×', '÷'].includes(key);
+            const lastChar = calcDisplay.value.slice(-1);
+            const lastIsOp = ['+', '-', '×', '÷'].includes(lastChar);
+
+            if (isOp) {
+                if (calcDisplay.value === '0') return;
+                if (lastIsOp) calcDisplay.value = calcDisplay.value.slice(0, -1) + key;
+                else calcDisplay.value += key;
+                return;
+            }
+            if (key === '.') {
+                const segs = calcDisplay.value.split(/[+\-×÷]/);
+                if (segs[segs.length - 1].includes('.')) return;
+                calcDisplay.value += '.';
+                return;
+            }
+            if (calcDisplay.value === '0') calcDisplay.value = key;
+            else calcDisplay.value += key;
+        };
+
+        // 資料讀寫與雲端同步
         const loadLocalCache = () => {
             try {
                 const raw = localStorage.getItem('TP_PRO_TRIPS');
@@ -880,8 +1491,7 @@ createApp({
                         shopping: shoppingItems.value,
                         totalDays: totalDays.value,
                         packCategories: packCategories.value,
-                        shopCategories: shopCategories.value,
-                        expenseCategories: expenseCategories.value
+                        shopCategories: shopCategories.value
                     }));
                 }
             } catch (e) { console.warn('本機快取空間不足，改由雲端試算表保存'); }
@@ -921,8 +1531,7 @@ createApp({
                                     expenses: tripExp,
                                     shopping: tripShop,
                                     packCategories: mergeCategories(defaultPackCats, tripPack, 'cat'),
-                                    shopCategories: mergeCategories(defaultShopCats, tripShop, 'cat'),
-                                    expenseCategories: mergeCategories(defaultExpCats, tripExp, 'category')
+                                    shopCategories: mergeCategories(defaultShopCats, tripShop, 'cat')
                                 }));
                             } catch (e) {}
                         });
@@ -989,14 +1598,12 @@ createApp({
             if (gasUrl.value) pullFromCloud(true);
         };
 
-        // 檢查某圖片網址是否仍被其他站點/商品引用（避免跨天複製後誤刪共用圖）
         const isImageStillUsed = (url) => {
             const inItin = itinerary.value.some(i => (i.images || []).includes(url));
             const inShop = shoppingItems.value.some(s => s.image === url);
             return inItin || inShop;
         };
 
-        // 刪除未再使用的雲端硬碟圖片（移至垃圾桶）
         const deleteUnusedImagesFromDrive = (urls) => {
             if (!gasUrl.value || !urls || urls.length === 0) return;
             const toDelete = urls.filter(u => typeof u === 'string' && u.includes('googleusercontent.com/d/') && !isImageStillUsed(u));
@@ -1008,7 +1615,6 @@ createApp({
             }).catch(() => {});
         };
 
-        // 上傳 Base64 至 picture / <行程名稱>
         const uploadBase64ToDrive = async (base64, prefix = 'travel', tripName = '') => {
             const folderTripName = (tripName || activeTripMeta.value.name || '未命名行程').trim();
             const res = await fetch(gasUrl.value, {
@@ -1115,7 +1721,9 @@ createApp({
             activeTripId.value = trip.id;
             activeTripMeta.value = trip;
             currentTab.value = 'overview';
+            expenseSubTab.value = 'entries';
             selectedDay.value = 1;
+            currentCoverTheme.value = localStorage.getItem(`TP_COVER_${trip.id}`) || detectDefaultCoverTheme(trip.name);
 
             const cached = JSON.parse(localStorage.getItem(`TP_PRO_${trip.id}`) || '{}');
             flights.value = cached.flights || [];
@@ -1139,16 +1747,8 @@ createApp({
             totalDays.value = Math.max(cached.totalDays || calcTripDays(trip), maxItinDay);
             packCategories.value = mergeCategories(cached.packCategories || defaultPackCats, packItems.value, 'cat');
             shopCategories.value = mergeCategories(cached.shopCategories || defaultShopCats, shoppingItems.value, 'cat');
-            expenseCategories.value = mergeCategories(cached.expenseCategories || defaultExpCats, expenses.value, 'category');
             newItem.value.cat = shopCategories.value[0] || '藥妝保養';
 
-            newExp.value = {
-                date: trip.startDate || new Date().toISOString().split('T')[0],
-                category: expenseCategories.value[0] || '餐飲',
-                amount: null,
-                currency: trip.localCurrency || 'JPY',
-                note: ''
-            };
             refreshIcons();
         };
 
@@ -1163,53 +1763,131 @@ createApp({
 
         const changeTab = (id) => {
             currentTab.value = id;
-            if (id === 'expense') renderChart();
+            if (id === 'expense' && expenseSubTab.value === 'stats') renderChart();
             refreshIcons();
         };
 
-        const onDepDateChange = (f) => {
-            if (!f.arrDate) f.arrDate = f.depDate;
-            triggerAutoSave();
+        // 航班 Modal 操作
+        const openNewFlightModal = () => {
+            const isReturn = flights.value.length > 0;
+            flightForm.value = {
+                isNew: true, id: Date.now(),
+                direction: isReturn ? '回程' : '去程',
+                flightNo: '', bookingRef: flights.value[0]?.bookingRef || '',
+                depAirport: isReturn ? (flights.value[0]?.arrAirport || '') : 'TPE',
+                depTerminal: '', depTz: 8,
+                depDate: isReturn ? (activeTripMeta.value.endDate || '') : (activeTripMeta.value.startDate || ''),
+                depTime: '09:00',
+                arrAirport: isReturn ? (flights.value[0]?.depAirport || 'TPE') : '',
+                arrTerminal: '', arrTz: 8,
+                arrDate: isReturn ? (activeTripMeta.value.endDate || '') : (activeTripMeta.value.startDate || ''),
+                arrTime: '12:30'
+            };
+            updateFlightTZ(flightForm.value, 'dep');
+            updateFlightTZ(flightForm.value, 'arr');
+            showFlightModal.value = true;
+            refreshIcons();
         };
 
-        const addFlight = () => {
-            flights.value.push({
-                id: Date.now(), direction: flights.value.length === 0 ? '去程' : '回程',
-                flightNo: '', bookingRef: '', depAirport: 'RMQ', depTerminal: '', depTz: 8,
-                depDate: activeTripMeta.value.startDate || '', depTime: '09:00',
-                arrAirport: '', arrTerminal: '', arrTz: 9,
-                arrDate: activeTripMeta.value.startDate || '', arrTime: '12:30'
-            });
+        const openEditFlightModal = (f) => {
+            flightForm.value = { ...f, isNew: false };
+            showFlightModal.value = true;
+            refreshIcons();
+        };
+
+        const saveFlightFromModal = () => {
+            const { isNew, ...clean } = flightForm.value;
+            clean.depAirport = (clean.depAirport || '').trim().toUpperCase();
+            clean.arrAirport = (clean.arrAirport || '').trim().toUpperCase();
+            clean.bookingRef = (clean.bookingRef || '').trim().toUpperCase();
+            if (isNew) {
+                flights.value.push(clean);
+            } else {
+                const idx = flights.value.findIndex(x => x.id === clean.id);
+                if (idx !== -1) flights.value[idx] = clean;
+            }
+            showFlightModal.value = false;
             triggerAutoSave();
             refreshIcons();
         };
-        const removeFlight = (id) => { flights.value = flights.value.filter(f => f.id !== id); triggerAutoSave(); };
+
+        const deleteFlightFromModal = () => {
+            if (!confirm('確定要刪除此航班？')) return;
+            flights.value = flights.value.filter(f => f.id !== flightForm.value.id);
+            showFlightModal.value = false;
+            triggerAutoSave();
+        };
+
         const updateFlightTZ = (f, type) => {
-            const code = (type === 'dep' ? f.depAirport : f.arrAirport || '').toUpperCase();
+            const code = (type === 'dep' ? f.depAirport : f.arrAirport || '').trim().toUpperCase();
             if (tzMap[code] !== undefined) {
                 if (type === 'dep') f.depTz = tzMap[code];
                 else f.arrTz = tzMap[code];
             }
         };
+
         const calculateDuration = (f) => {
             if (!f.depTime || !f.arrTime || !f.depDate || !f.arrDate) return '--h --m';
             const dep = new Date(f.depDate.replace(/-/g, '/') + ' ' + f.depTime);
             const arr = new Date(f.arrDate.replace(/-/g, '/') + ' ' + f.arrTime);
             if (isNaN(dep.getTime()) || isNaN(arr.getTime())) return '--h --m';
-            const diffMins = Math.floor((arr.getTime() - (f.arrTz * 3600000) - (dep.getTime() - (f.depTz * 3600000))) / 60000);
-            return diffMins > 0 ? `${Math.floor(diffMins / 60)} 小時 ${diffMins % 60} 分` : '--h --m';
+            const diffMins = Math.floor((arr.getTime() - (Number(f.arrTz) * 3600000) - (dep.getTime() - (Number(f.depTz) * 3600000))) / 60000);
+            if (diffMins <= 0) return '--h --m';
+            const h = Math.floor(diffMins / 60);
+            const m = diffMins % 60;
+            return m === 0 ? `${h} 小時` : `${h} 小時 ${m} 分`;
         };
 
-        const addHotel = () => {
-            hotels.value.push({
-                id: Date.now(), name: '', checkIn: activeTripMeta.value.startDate || '',
-                checkOut: activeTripMeta.value.endDate || '', address: '', notes: ''
-            });
+        const flightTzNote = computed(() => {
+            if (!flights.value.length) return '';
+            const first = flights.value[0];
+            const diff = Number(first.arrTz) - Number(first.depTz);
+            const dest = getTzShortName(first.arrAirport, first.arrTz);
+            if (diff === 0) return '目的地與台灣無時差，航班時間皆為當地時間。';
+            if (diff > 0) return `${dest}比台灣快 ${diff} 小時，航班時間皆為當地時間。`;
+            return `${dest}比台灣慢 ${Math.abs(diff)} 小時，航班時間皆為當地時間。`;
+        });
+
+        // 住宿 Modal 操作
+        const openNewHotelModal = () => {
+            hotelForm.value = {
+                isNew: true, id: Date.now(), name: '',
+                checkIn: activeTripMeta.value.startDate || '',
+                checkOut: activeTripMeta.value.endDate || '',
+                address: '', notes: ''
+            };
+            showHotelModal.value = true;
+            refreshIcons();
+        };
+
+        const openEditHotelModal = (h) => {
+            hotelForm.value = { ...h, isNew: false };
+            showHotelModal.value = true;
+            refreshIcons();
+        };
+
+        const saveHotelFromModal = () => {
+            const { isNew, ...clean } = hotelForm.value;
+            if (!clean.name.trim()) { alert('請輸入飯店或民宿名稱'); return; }
+            if (isNew) {
+                hotels.value.push(clean);
+            } else {
+                const idx = hotels.value.findIndex(x => x.id === clean.id);
+                if (idx !== -1) hotels.value[idx] = clean;
+            }
+            showHotelModal.value = false;
             triggerAutoSave();
             refreshIcons();
         };
-        const removeHotel = (id) => { hotels.value = hotels.value.filter(h => h.id !== id); triggerAutoSave(); };
 
+        const deleteHotelFromModal = () => {
+            if (!confirm('確定要刪除此住宿紀錄？')) return;
+            hotels.value = hotels.value.filter(h => h.id !== hotelForm.value.id);
+            showHotelModal.value = false;
+            triggerAutoSave();
+        };
+
+        // 每日行程
         const getDayDateLabel = (offset) => {
             if (activeTripMeta.value.startDate) {
                 const d = new Date(activeTripMeta.value.startDate);
@@ -1310,6 +1988,7 @@ createApp({
         };
         const openMap = (q) => { if (q) window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`, '_blank'); };
 
+        // 行前準備
         const packDoneCount = computed(() => packItems.value.filter(i => i.done).length);
         const packProgress = computed(() => packItems.value.length ? Math.round((packDoneCount.value / packItems.value.length) * 100) : 0);
 
@@ -1335,6 +2014,17 @@ createApp({
             }
         };
 
+        // TravelSpend 風格記帳計算與操作
+        const toggleExpenseDisplayMode = () => {
+            expenseDisplayMode.value = expenseDisplayMode.value === 'TWD' ? 'LOCAL' : 'TWD';
+        };
+
+        const switchExpenseSubTab = (sub) => {
+            expenseSubTab.value = sub;
+            if (sub === 'stats') renderChart();
+            refreshIcons();
+        };
+
         const toTWD = (item) => {
             if (item.currency === 'TWD') return Number(item.amount) || 0;
             const rate = item.currency === activeTripMeta.value.localCurrency
@@ -1351,24 +2041,37 @@ createApp({
 
         const totalExpenseTWD = computed(() => expenses.value.reduce((sum, e) => sum + toTWD(e), 0));
         const totalExpenseLocal = computed(() => expenses.value.reduce((sum, e) => sum + toLocal(e), 0));
+        const dailyAverageTWD = computed(() => totalDays.value > 0 ? totalExpenseTWD.value / totalDays.value : 0);
+        const dailyAverageLocal = computed(() => totalDays.value > 0 ? totalExpenseLocal.value / totalDays.value : 0);
 
         const formatExpensePrimary = (item) => {
             if (expenseDisplayMode.value === 'TWD') {
                 return `NT$ ${Math.round(toTWD(item)).toLocaleString()}`;
             }
-            return `${activeTripMeta.value.localCurrency} ${Math.round(toLocal(item)).toLocaleString()}`;
+            return `${getCurrencySymbol(activeTripMeta.value.localCurrency)} ${Math.round(toLocal(item)).toLocaleString()}`;
         };
 
         const formatExpenseSecondary = (item) => {
             if (expenseDisplayMode.value === 'TWD') {
-                return item.currency === 'TWD' ? '台幣支出' : `${item.currency} ${Number(item.amount).toLocaleString()}`;
+                return item.currency === 'TWD' ? '台幣支出' : `${getCurrencySymbol(item.currency)} ${Number(item.amount).toLocaleString()}`;
             }
-            return `≈ NT$ ${Math.round(toTWD(item)).toLocaleString()}`;
+            return `NT$ ${Math.round(toTWD(item)).toLocaleString()}`;
         };
+
+        const filteredExpenses = computed(() => {
+            const q = expSearchQuery.value.trim().toLowerCase();
+            if (!q) return expenses.value;
+            return expenses.value.filter(e => {
+                const parsed = parseExpNote(e.note);
+                return (parsed.title || '').toLowerCase().includes(q)
+                    || (e.category || '').toLowerCase().includes(q)
+                    || (parsed.payment || '').toLowerCase().includes(q);
+            });
+        });
 
         const groupedExpenses = computed(() => {
             const groups = {};
-            const sorted = [...expenses.value].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+            const sorted = [...filteredExpenses.value].sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.id - a.id));
             sorted.forEach(e => {
                 const d = e.date || '未指定日期';
                 if (!groups[d]) groups[d] = { items: [], totalTWD: 0, totalLocal: 0 };
@@ -1379,28 +2082,98 @@ createApp({
             return groups;
         });
 
-        const saveExpense = () => {
-            if (!newExp.value.amount) return;
-            if (editingExpId.value) {
-                const idx = expenses.value.findIndex(e => e.id === editingExpId.value);
-                if (idx !== -1) expenses.value[idx] = { ...newExp.value };
-                editingExpId.value = null;
-            } else {
-                expenses.value.push({ ...newExp.value, id: Date.now() });
-            }
-            newExp.value.amount = null;
-            newExp.value.note = '';
-            triggerAutoSave();
-            renderChart();
+        const expenseCategoryStats = computed(() => {
+            const map = {};
+            expenses.value.forEach(e => {
+                const cat = e.category || '雜支';
+                if (!map[cat]) map[cat] = { category: cat, totalTWD: 0, totalLocal: 0 };
+                map[cat].totalTWD += toTWD(e);
+                map[cat].totalLocal += toLocal(e);
+            });
+            const sumTWD = totalExpenseTWD.value || 1;
+            return Object.values(map)
+                .filter(s => s.totalTWD > 0)
+                .sort((a, b) => b.totalTWD - a.totalTWD)
+                .map(s => {
+                    const meta = getExpCatMeta(s.category);
+                    return { ...s, pct: (s.totalTWD / sumTWD) * 100, icon: meta.icon, color: meta.color };
+                });
+        });
+
+        const openNewExpenseFlow = () => {
+            editingExpId.value = null;
+            newExp.value = {
+                date: new Date().toISOString().split('T')[0],
+                category: '餐飲',
+                amount: 0,
+                currency: activeTripMeta.value.localCurrency || 'JPY',
+                note: '',
+                payment: '信用卡'
+            };
+            calcDisplay.value = '0';
+            showExpCatPicker.value = true;
             refreshIcons();
         };
 
-        const editExpense = (item) => { newExp.value = { ...item }; editingExpId.value = item.id; };
-        const cancelEditExp = () => {
-            editingExpId.value = null;
-            newExp.value = { date: activeTripMeta.value.startDate || '', category: '餐飲', amount: null, currency: activeTripMeta.value.localCurrency || 'JPY', note: '' };
+        const selectExpCategory = (catName) => {
+            newExp.value.category = catName;
+            showExpCatPicker.value = false;
+            showExpenseModal.value = true;
+            refreshIcons();
         };
-        const removeExpense = (id) => { expenses.value = expenses.value.filter(e => e.id !== id); triggerAutoSave(); renderChart(); };
+
+        const openEditExpenseModal = (item) => {
+            const parsed = parseExpNote(item.note);
+            editingExpId.value = item.id;
+            newExp.value = {
+                date: item.date || activeTripMeta.value.startDate || '',
+                category: item.category || '餐飲',
+                amount: Number(item.amount) || 0,
+                currency: item.currency || activeTripMeta.value.localCurrency || 'JPY',
+                note: parsed.title,
+                payment: parsed.payment
+            };
+            calcDisplay.value = String(Number(item.amount) || 0);
+            showExpenseModal.value = true;
+            refreshIcons();
+        };
+
+        const confirmSaveExpense = () => {
+            const finalAmount = evalCalcExpr(calcDisplay.value);
+            if (!finalAmount || finalAmount <= 0) {
+                alert('請輸入大於 0 的金額');
+                return;
+            }
+            const record = {
+                id: editingExpId.value || Date.now(),
+                date: newExp.value.date || new Date().toISOString().split('T')[0],
+                category: newExp.value.category || '餐飲',
+                amount: finalAmount,
+                currency: newExp.value.currency || activeTripMeta.value.localCurrency || 'JPY',
+                note: encodeExpNote(newExp.value.note, newExp.value.payment)
+            };
+
+            if (editingExpId.value) {
+                const idx = expenses.value.findIndex(e => e.id === editingExpId.value);
+                if (idx !== -1) expenses.value[idx] = record;
+            } else {
+                expenses.value.push(record);
+            }
+            showExpenseModal.value = false;
+            editingExpId.value = null;
+            triggerAutoSave();
+            if (expenseSubTab.value === 'stats') renderChart();
+            refreshIcons();
+        };
+
+        const deleteExpenseFromModal = () => {
+            if (!confirm('確定要刪除這筆消費紀錄？')) return;
+            expenses.value = expenses.value.filter(e => e.id !== editingExpId.value);
+            showExpenseModal.value = false;
+            editingExpId.value = null;
+            triggerAutoSave();
+            if (expenseSubTab.value === 'stats') renderChart();
+        };
 
         let chartInstance = null;
         const renderChart = () => {
@@ -1409,28 +2182,25 @@ createApp({
                 if (!ctx || expenses.value.length === 0) return;
                 if (chartInstance) chartInstance.destroy();
 
-                const totals = {};
-                expenses.value.forEach(e => {
-                    totals[e.category] = (totals[e.category] || 0) + toTWD(e);
-                });
-                const labels = Object.keys(totals).filter(k => totals[k] > 0);
-                const data = labels.map(k => totals[k]);
-                const colors = labels.map(l => expColors[l] || '#8C8477');
+                const stats = expenseCategoryStats.value;
+                const labels = stats.map(s => s.category);
+                const data = stats.map(s => s.totalTWD);
+                const colors = stats.map(s => s.color);
 
                 chartInstance = new Chart(ctx, {
                     type: 'doughnut',
                     plugins: [ChartDataLabels],
-                    data: { labels, datasets: [{ data, backgroundColor: colors, borderWidth: 2, borderColor: '#FFFDF9' }] },
+                    data: { labels, datasets: [{ data, backgroundColor: colors, borderWidth: 3, borderColor: '#FFFDF9' }] },
                     options: {
-                        cutout: '62%',
+                        cutout: '64%',
                         plugins: {
-                            legend: { position: 'bottom', labels: { boxWidth: 10, usePointStyle: true, color: '#5F584D', font: { size: 11, weight: 'bold' } } },
+                            legend: { display: false },
                             datalabels: {
                                 color: '#FFFDF9',
-                                font: { weight: 'bold', size: 10 },
+                                font: { weight: 'bold', size: 11 },
                                 formatter: (val) => {
-                                    const pct = Math.round((val / totalExpenseTWD.value) * 100);
-                                    return pct >= 8 ? `${pct}%` : '';
+                                    const pct = Math.round((val / (totalExpenseTWD.value || 1)) * 100);
+                                    return pct >= 7 ? `${pct}%` : '';
                                 }
                             }
                         }
@@ -1439,6 +2209,7 @@ createApp({
             });
         };
 
+        // 待購清單
         const shoppingDoneCount = computed(() => shoppingItems.value.filter(i => i.done).length);
         const handleShoppingImageUpload = async (e) => {
             const file = e.target.files[0];
@@ -1485,6 +2256,7 @@ createApp({
 
         const showImage = (img) => { previewImage.value = img; refreshIcons(); };
 
+        // 舊檔 JSON 匯入
         const detectCurrency = (data) => {
             const name = (data.meta?.name || '').toLowerCase();
             const airports = (data.flights || []).map(f => ((f.depAirport || '') + ' ' + (f.arrAirport || '')).toUpperCase()).join(' ');
@@ -1540,7 +2312,7 @@ createApp({
                         id: f.id || (Date.now() + idx),
                         direction: f.direction || (idx === 0 ? '去程' : (idx === rawFlights.length - 1 ? '回程' : '轉機')),
                         flightNo: (f.flightNo || '').trim(),
-                        bookingRef: (f.bookingRef || '').trim(),
+                        bookingRef: (f.bookingRef || '').trim().toUpperCase(),
                         depAirport: (f.depAirport || '').trim().toUpperCase(),
                         depTerminal: (f.depTerminal || '').trim(),
                         depTz: f.depTz !== undefined ? Number(f.depTz) : 8,
@@ -1632,6 +2404,7 @@ createApp({
                     allTrips.value.unshift(trip);
                     activeTripId.value = trip.id;
                     activeTripMeta.value = trip;
+                    currentCoverTheme.value = detectDefaultCoverTheme(trip.name);
                     flights.value = convertedFlights;
                     hotels.value = [];
                     itinerary.value = convertedItinerary;
@@ -1643,7 +2416,6 @@ createApp({
                     totalDays.value = Math.max(Number(data.totalDays) || calcTripDays(trip), maxDay);
                     packCategories.value = mergeCategories(defaultPackCats, convertedPack, 'cat');
                     shopCategories.value = mergeCategories(defaultShopCats, convertedShopping, 'cat');
-                    expenseCategories.value = mergeCategories(defaultExpCats, convertedExpenses, 'category');
                     newItem.value.cat = shopCategories.value[0] || '藥妝保養';
 
                     saveLocalCache(trip.id);
@@ -1681,13 +2453,20 @@ createApp({
             gasUrl, gasUrlInput, showCloudModal, saveGasUrl, isSyncing, syncStatus, syncStatusText, pullFromCloud, syncCurrentTripNow, triggerAutoSave, isUploadingImg, isImporting, importStatusText,
             allTrips, activeTripId, activeTripMeta, showAddModal, showTripSettingModal, newTripForm, onCurrencyPresetChange, calcTripDays, openNewTripModal, addNewTrip, deleteTrip, openTrip, closeTrip, importJsonTrip,
             currentTab, tabs, changeTab,
-            flights, addFlight, removeFlight, updateFlightTZ, onDepDateChange, calculateDuration, tzOffsets,
-            hotels, addHotel, removeHotel,
+            currentCoverTheme, cycleCoverTheme,
+            formatShortDate, formatRangeShort, formatFlightDateChip, formatExpenseDateHeading, calcNights,
+            flights, showFlightModal, flightForm, openNewFlightModal, openEditFlightModal, saveFlightFromModal, deleteFlightFromModal, updateFlightTZ, calculateDuration, flightTzNote, getAirportCity, getTzShortName, tzOffsets,
+            hotels, showHotelModal, hotelForm, openNewHotelModal, openEditHotelModal, saveHotelFromModal, deleteHotelFromModal,
             totalDays, selectedDay, selectDay, updateDays, getDayDateLabel, tonightHotel, weatherData, dailyItinerary, getItineraryCatColor, addItinerary, removeItinerary, hours, minutes,
             activeMenuId, toggleMenu, closeMenu, copiedItem, copyItem, pasteItemAfter, pasteItineraryGlobal,
             handleItineraryImageUpload, removeItineraryImage, clearItineraryImages, openMap,
             packCategories, packItems, packDoneCount, packProgress, isEditingPackCats, quickPackInputs, addQuickPackItem, removePackItem, addPackCategory, removePackCat,
-            expenseCategories, expColors, expenseDisplayMode, expenses, newExp, editingExpId, extraCurrencies, totalExpenseTWD, totalExpenseLocal, formatExpensePrimary, formatExpenseSecondary, groupedExpenses, saveExpense, editExpense, cancelEditExp, removeExpense,
+            expCategoryCatalog, getExpCatMeta, getCurrencySymbol, parseExpNote,
+            expenseDisplayMode, toggleExpenseDisplayMode, expenseSubTab, switchExpenseSubTab, showExpSearch, expSearchQuery,
+            showExpCatPicker, showExpenseModal, editingExpId, newExp, calcDisplay, calcHasOperator, calcPreviewValue, pressCalc,
+            openNewExpenseFlow, selectExpCategory, openEditExpenseModal, confirmSaveExpense, deleteExpenseFromModal,
+            expenses, extraCurrencies, totalExpenseTWD, totalExpenseLocal, dailyAverageTWD, dailyAverageLocal,
+            formatExpensePrimary, formatExpenseSecondary, groupedExpenses, expenseCategoryStats,
             shopCategories, shoppingItems, shoppingDoneCount, isEditingShopCats, newItem, handleShoppingImageUpload, removeNewShopImage, addShopItem, removeShopItem, addShopCategory, removeShopCat,
             previewImage, showImage, refreshIcons
         };
